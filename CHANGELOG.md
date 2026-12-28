@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- [Restoring a copy](README.md#restore-a-copy) is described step by step, and was tried with files in the database and in a bucket.
+- `compose.yaml` passes on the settings for a [bucket](README.md#store-files-in-a-bucket).
+
 ## 1.0.0-rc.2
 
 The second release candidate of 1.0.0, to try out. See the [known gaps](docs/known-gaps.md)
