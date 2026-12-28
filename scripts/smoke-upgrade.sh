@@ -87,8 +87,9 @@ snapshot() {
 		curl -sS --globoff -b "$work/$who.cookies" -K "$work/requests"
 	done
 }
-# compare <before> <after> prints everything that is gone or different. The types for
-# epics and sub-tasks are new, so only administrators see them, and in no old project.
+# compare <before> <after> prints everything that is gone or different. Two lists may
+# grow: the issue types by those for epics and sub-tasks, which 0.1.0 didn't have, and
+# the fields on an issue's screen. What they had before must be the same, in its order.
 compare() {
 	local who path n
 	for who in "${people[@]}"; do
@@ -103,8 +104,15 @@ compare() {
 						range(length) as $i | "[\($i)]" + ($a[$i] | changes($b[$i]))
 					elif $a == $b then empty
 					else ": \($a | tojson | .[:300]) became \($b | tojson | .[:300])" end;
-				def old: if $where | endswith(" /rest/api/3/issuetype") then map(select(.hierarchyLevel == 0)) else . end;
-				$before[0] | changes($after[0] | old) | "\($where) \(.)"'
+				def kept($b; id): ($b | map(id)) as $had | map(select(id | IN($had[])));
+				def old($b):
+					if $where | endswith(" /rest/api/3/issuetype") then
+						kept($b; .id) + (map(select(.hierarchyLevel == 0)) - $b | map(select(.id | IN($b[].id) | not)))
+					elif $where | test(" /rest/api/3/issue/[^/]+$") then
+						if (.properties.screen? | type) == "array" and ($b.properties.screen? | type) == "array"
+						then .properties.screen |= kept($b.properties.screen; .key) else . end
+					else . end;
+				$before[0] | changes($after[0] | old($before[0])) | "\($where) \(.)"'
 		done <"$1/$who/paths"
 	done
 }

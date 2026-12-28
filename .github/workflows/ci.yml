@@ -286,19 +286,26 @@ jobs:
       - name: Build the image and try compose.yaml with the demo
         run: ./scripts/smoke-compose.sh
 
+  # One job for each release that the release text says can be upgraded.
   upgrade:
     needs: changes
     if: needs.changes.outputs.upgrade == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        from: ['0.1.0', '0.2.0-rc.1', '1.0.0-rc.1']
     permissions:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Upgrade the last release and compare its answers
-        run: ./scripts/smoke-upgrade.sh
+      - name: Upgrade a release and compare its answers
+        env:
+          FROM: ${{ matrix.from }}
+        run: ./scripts/smoke-upgrade.sh "$FROM"
 
   gate:
     needs: [changes, dependencies, go, server, web, browser, clients, provider, image, upgrade]
