@@ -193,7 +193,7 @@ func (s service) catalogue(w http.ResponseWriter, r *http.Request, u auth.User) 
 	ctx := r.Context()
 	out := api.IssueTypeCatalogue{Types: []api.IssueTypeInUse{}, Schemes: []api.IssueTypeSchemeInUse{}}
 	err := pgx.BeginTxFunc(ctx, s.DB, pgx.TxOptions{IsoLevel: pgx.RepeatableRead, AccessMode: pgx.ReadOnly}, func(tx pgx.Tx) error {
-		rows, err := tx.Query(ctx, `SELECT t.id::text, t.name, t.description, t.icon, t.level, coalesce(n.issues, 0),
+		rows, err := tx.Query(ctx, `SELECT t.id::text, t.name, t.description, t.avatar_id, t.level, coalesce(n.issues, 0),
 				coalesce(n.issues, 0) > 0 OR EXISTS (SELECT 1 FROM field_contexts WHERE type_ids = ARRAY[t.id]) OR EXISTS (SELECT 1 FROM field_scheme_items WHERE type_ids = ARRAY[t.id])
 			FROM issue_types t LEFT JOIN (SELECT i.type_id, count(*) AS issues FROM issues i WHERE `+access.VisibleIssue("i", "$1")+` GROUP BY i.type_id) n
 				ON n.type_id = t.id

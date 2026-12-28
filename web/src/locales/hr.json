@@ -395,6 +395,7 @@
   "bulk.values": "Odaberite nove vrijednosti",
   "bulk.watch": "Prati tikete",
   "bulk.what": "Što želite učiniti?",
+  "category.nameWrong": "Unesite naziv duljine od 1 do 255 znakova.",
   "chart.hideTable": "Sakrij tablicu",
   "chart.showTable": "Prikaži kao tablicu",
   "columns.about": "Ploča prikazuje ove stupce. Status koji se naknadno doda u tijek rada nema stupac dok za njega ne odaberete stupac.",

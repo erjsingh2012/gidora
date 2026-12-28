@@ -395,6 +395,7 @@
   "bulk.values": "Chọn giá trị mới",
   "bulk.watch": "Theo dõi công việc",
   "bulk.what": "Bạn muốn làm gì?",
+  "category.nameWrong": "Nhập tên có từ 1 đến 255 ký tự.",
   "chart.hideTable": "Ẩn bảng số liệu",
   "chart.showTable": "Hiện dạng bảng số liệu",
   "columns.about": "Bảng hiển thị các cột này. Trạng thái được thêm vào quy trình sau này sẽ không có cột cho đến khi bạn chọn cột cho trạng thái đó.",

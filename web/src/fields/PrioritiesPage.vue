@@ -7,15 +7,16 @@ import { useNames } from '../issues/names'
 import PriorityName from '../issues/PriorityName.vue'
 import { priorityIcons } from '../issues/priorityIcons'
 import { neutralColour } from '../issues/priorityColours'
+import { uploadedPicture } from '../issues/uploads'
 import { trashed } from '../projects/trash'
 import TrashNotice from '../projects/TrashNotice.vue'
 import AppButton from '../ui/AppButton.vue'
 import AppDialog from '../ui/AppDialog.vue'
 import EmptyState from '../ui/EmptyState.vue'
 import FormField from '../ui/FormField.vue'
-import IconChoice from '../ui/IconChoice.vue'
 import LoadingSpinner from '../ui/LoadingSpinner.vue'
 import PageHeader from '../ui/PageHeader.vue'
+import PictureChoice from '../ui/PictureChoice.vue'
 import SelectInput from '../ui/SelectInput.vue'
 import TextArea from '../ui/TextArea.vue'
 import TextInput from '../ui/TextInput.vue'
@@ -44,9 +45,25 @@ const alone = ref('')
 const failedPriority = ref('')
 const count = ref(0)
 const title = computed(() => 'priorities.' + (removing.value ? 'delete' : chosen.value ? 'edit' : 'add'))
+/** A picture is on its way. Saving waits, or it would be left out. */
+const uploading = ref(false)
 const dirty = computed(() => removing.value ? !!replacement.value
-  : name.value !== (chosen.value?.name ?? '') || description.value !== (chosen.value?.description ?? '') || colour.value !== (chosen.value?.statusColor ?? neutralColour) || icon.value !== (chosen.value?.avatarId ?? 1))
+  : uploading.value || name.value !== (chosen.value?.name ?? '') || description.value !== (chosen.value?.description ?? '') || colour.value !== (chosen.value?.statusColor ?? neutralColour) || icon.value !== (chosen.value?.avatarId ?? 1))
 const icons = computed(() => priorityIcons.map((x, i) => ({ value: i + 1, label: t(x.label), icon: x.icon })))
+/** The picture uploaded for the priority being edited, offered beside the drawings. */
+const upload = computed(() => {
+  const id = chosen.value?.avatarId
+  const url = uploadedPicture('priority', id)
+  return url ? { id: id!, url } : undefined
+})
+/** Uploads a picture for the priority being edited; a new one gets one once it is saved. */
+const send = computed(() => {
+  const id = chosen.value?.id
+  return id === undefined ? undefined : (file: File) => api.POST('/rest/api/3/universal_avatar/type/{type}/owner/{entityId}', {
+    params: { path: { type: 'priority', entityId: id }, query: { size: 0 } }, body: file as never, bodySerializer: (b) => b as unknown as Blob,
+    headers: { 'Content-Type': file.type || 'application/octet-stream' },
+  })
+})
 const alternatives = computed(() => (data.value?.priorities ?? []).filter((p) => p.id !== chosen.value?.id).map((p) => ({ value: p.id, label: names('priority', p.name) })))
 const stuck = computed(() => removing.value && !!chosen.value?.inUse && !alternatives.value.length)
 let busy = false
@@ -213,7 +230,7 @@ const makeDefault = (p: Priority) => act(() => api.PUT('/rest/api/3/priority/def
         <FormField :label="t('project.name') + ' *'" :error="errors.name"><TextInput v-model="name" dir="auto" autocomplete="off" /></FormField>
         <FormField :label="t('issue.description')" :error="errors.description"><TextArea v-model="description" /></FormField>
         <FormField :label="t('priorities.colour') + ' *'" :hint="t('priorities.colourHint')" :error="errors.statusColor"><TextInput v-model="colour" dir="ltr" autocomplete="off" /></FormField>
-        <IconChoice v-model="icon" :label="t('types.icon')" :options="icons" />
+        <PictureChoice v-model="icon" v-model:uploading="uploading" :label="t('types.icon')" :options="icons" :upload="upload" :send="send" :owner="chosen?.id" />
         <p v-if="!chosen">{{ t('priorities.next') }}</p>
       </template>
       <p role="alert" class="text-accent">
@@ -225,7 +242,7 @@ const makeDefault = (p: Priority) => act(() => api.PUT('/rest/api/3/priority/def
     </form>
     <template #footer="{ close }">
       <AppButton @click="close">{{ t('action.cancel') }}</AppButton>
-      <AppButton v-if="!stuck" type="submit" form="priority-form" :variant="removing ? 'danger' : 'primary'">{{ t(removing ? 'action.delete' : 'action.save') }}</AppButton>
+      <AppButton v-if="!stuck" type="submit" form="priority-form" :disabled="uploading" :variant="removing ? 'danger' : 'primary'">{{ t(removing ? 'action.delete' : 'action.save') }}</AppButton>
     </template>
   </AppDialog>
 </template>

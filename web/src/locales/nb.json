@@ -395,6 +395,7 @@
   "bulk.values": "Velg de nye verdiene",
   "bulk.watch": "Følg saker",
   "bulk.what": "Hva vil du gjøre?",
+  "category.nameWrong": "Skriv inn et navn på 1 til 255 tegn.",
   "chart.hideTable": "Skjul tabell",
   "chart.showTable": "Vis som tabell",
   "columns.about": "Tavlen viser disse kolonnene. En status som legges til i arbeidsflyten senere, har ingen kolonne før du velger en.",

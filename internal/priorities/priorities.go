@@ -25,11 +25,15 @@ import (
 	"github.com/occupysaas/gidora/internal/httpapi"
 	"github.com/occupysaas/gidora/internal/issues"
 	"github.com/occupysaas/gidora/internal/metadata"
+	"github.com/occupysaas/gidora/internal/pictures"
 	"github.com/occupysaas/gidora/internal/workflows"
 )
 
-// icons is how many drawings the web app has for priorities. Their numbers start at 1.
-const icons = 6
+// icons is how many drawings there are for priorities. Their numbers start at 1.
+var icons = int64(len(pictures.Of("priority")))
+
+// badAvatar answers an avatarId that the priority may not show.
+var badAvatar = fmt.Sprintf("Choose a drawing from 1 to %d, or a picture uploaded to this priority.", icons)
 
 // usual is the scheme of projects without a choice. It can't be deleted.
 const usual = 1
@@ -165,8 +169,10 @@ func (in *priorityInput) checkPriority(create bool) map[string]string {
 	} else if create {
 		errs["statusColor"] = "Use a colour of 3 or 6 hex digits after #."
 	}
-	if in.AvatarID != nil && (*in.AvatarID < 1 || *in.AvatarID > icons) {
-		errs["avatarId"] = fmt.Sprintf("Choose an icon from 1 to %d.", icons)
+	// A new priority has no uploads yet; an update checks its own in the
+	// transaction.
+	if in.AvatarID != nil && (*in.AvatarID < 1 || create && *in.AvatarID > icons) {
+		errs["avatarId"] = badAvatar
 	}
 	if in.IconURL != nil {
 		errs["iconUrl"] = "Choose an icon with avatarId; iconUrl isn't supported."
@@ -237,13 +243,23 @@ func (s service) update(w http.ResponseWriter, r *http.Request, u auth.User) err
 		return httpapi.Invalid(errs)
 	}
 	err = s.change(r.Context(), u, func(tx pgx.Tx) error {
-		tag, err := tx.Exec(r.Context(), `UPDATE priorities SET name = coalesce($2, name), description = coalesce($3, description),
-			colour = coalesce($4, colour), icon = coalesce($5, icon) WHERE id::text = $1`,
-			r.PathValue("id"), in.Name, in.Description, in.StatusColor, in.AvatarID)
-		if err == nil && tag.RowsAffected() == 0 {
+		var id int64
+		err := tx.QueryRow(r.Context(), `UPDATE priorities SET name = coalesce($2, name), description = coalesce($3, description),
+			colour = coalesce($4, colour), icon = coalesce($5, icon) WHERE id::text = $1 RETURNING id`,
+			r.PathValue("id"), in.Name, in.Description, in.StatusColor, in.AvatarID).Scan(&id)
+		if errors.Is(err, pgx.ErrNoRows) {
 			return missing
 		}
-		return saved(err, http.StatusConflict)
+		if err = saved(err, http.StatusConflict); err != nil || in.AvatarID == nil {
+			return err
+		}
+		// The priority is locked by the update: the picture must be a drawing
+		// or one of its own uploads.
+		ok, err := pictures.Mine(r.Context(), tx, "priority", strconv.FormatInt(id, 10), *in.AvatarID)
+		if err == nil && !ok {
+			err = field(http.StatusBadRequest, "avatarId", badAvatar)
+		}
+		return err
 	})
 	if err != nil {
 		return err

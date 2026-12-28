@@ -395,6 +395,7 @@
   "bulk.values": "Elija los nuevos valores",
   "bulk.watch": "Seguir tickets",
   "bulk.what": "¿Qué desea hacer?",
+  "category.nameWrong": "Introduzca un nombre de 1 a 255 caracteres.",
   "chart.hideTable": "Ocultar tabla",
   "chart.showTable": "Mostrar como tabla",
   "columns.about": "El tablero muestra estas columnas. Un estado que se agregue más adelante al flujo de trabajo no tendrá columna hasta que elija una.",

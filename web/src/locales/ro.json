@@ -395,6 +395,7 @@
   "bulk.values": "Alegeți valorile noi",
   "bulk.watch": "Urmărire tichete",
   "bulk.what": "Ce doriți să faceți?",
+  "category.nameWrong": "Introduceți un nume cu o lungime între 1 și 255 de caractere.",
   "chart.hideTable": "Ascundere tabel",
   "chart.showTable": "Afișare ca tabel",
   "columns.about": "Panoul afișează aceste coloane. O stare adăugată ulterior în fluxul de lucru nu are coloană până când nu alegeți una.",

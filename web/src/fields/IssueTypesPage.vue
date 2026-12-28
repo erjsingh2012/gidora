@@ -6,6 +6,7 @@ import { catchFocus, focusError } from '../app/focus'
 import { useNames } from '../issues/names'
 import { levels } from '../issues/levels'
 import { typeIcons } from '../issues/typeIcons'
+import { uploadedPicture } from '../issues/uploads'
 import TypeName from '../issues/TypeName.vue'
 import { trashed } from '../projects/trash'
 import TrashNotice from '../projects/TrashNotice.vue'
@@ -13,9 +14,9 @@ import AppButton from '../ui/AppButton.vue'
 import AppDialog from '../ui/AppDialog.vue'
 import EmptyState from '../ui/EmptyState.vue'
 import FormField from '../ui/FormField.vue'
-import IconChoice from '../ui/IconChoice.vue'
 import LoadingSpinner from '../ui/LoadingSpinner.vue'
 import PageHeader from '../ui/PageHeader.vue'
+import PictureChoice from '../ui/PictureChoice.vue'
 import SelectInput from '../ui/SelectInput.vue'
 import TextArea from '../ui/TextArea.vue'
 import TextInput from '../ui/TextInput.vue'
@@ -47,9 +48,25 @@ const alone = ref('')
 /** The type whose button failed. */
 const failedType = ref('')
 const title = computed(() => 'types.' + (removing.value ? 'delete' : chosen.value ? 'edit' : 'add'))
+/** A picture is on its way. Saving waits, or it would be left out. */
+const uploading = ref(false)
 const dirty = computed(() => removing.value ? !!replacement.value
-  : name.value !== (chosen.value?.name ?? '') || description.value !== (chosen.value?.description ?? '') || icon.value !== (chosen.value?.avatarId ?? 1) || level.value !== String(chosen.value?.hierarchyLevel ?? 0))
+  : uploading.value || name.value !== (chosen.value?.name ?? '') || description.value !== (chosen.value?.description ?? '') || icon.value !== (chosen.value?.avatarId ?? 1) || level.value !== String(chosen.value?.hierarchyLevel ?? 0))
 const icons = computed(() => typeIcons.map((x, i) => ({ value: i + 1, label: t(x.label), icon: x.icon })))
+/** The picture uploaded for the type being edited, offered beside the drawings. */
+const upload = computed(() => {
+  const id = chosen.value?.avatarId
+  const url = uploadedPicture('issuetype', id)
+  return url ? { id: id!, url } : undefined
+})
+/** Uploads a picture for the type being edited; a new type gets one once it is saved. */
+const send = computed(() => {
+  const id = chosen.value?.id
+  return id === undefined ? undefined : (file: File) => api.POST('/rest/api/3/issuetype/{id}/avatar2', {
+    params: { path: { id }, query: { size: 0 } }, body: file as never, bodySerializer: (b) => b as unknown as Blob,
+    headers: { 'Content-Type': file.type || 'application/octet-stream' },
+  })
+})
 const stuck = computed(() => removing.value && !!chosen.value?.inUse && !alternatives.value.length)
 let busy = false
 
@@ -192,7 +209,7 @@ async function submit() {
         <FormField :label="t('project.name') + ' *'" :error="errors.name"><TextInput v-model="name" dir="auto" autocomplete="off" /></FormField>
         <FormField :label="t('issue.description')" :error="errors.description"><TextArea v-model="description" /></FormField>
         <FormField v-if="!chosen" :label="t('types.level') + ' *'" :hint="t('types.levelStays')"><SelectInput v-model="level" :options="levelChoices" /></FormField>
-        <IconChoice v-model="icon" :label="t('types.icon')" :options="icons" />
+        <PictureChoice v-model="icon" v-model:uploading="uploading" :label="t('types.icon')" :options="icons" :upload="upload" :send="send" :owner="chosen?.id" />
         <p v-if="!chosen">{{ t('types.next') }}</p>
       </template>
       <p role="alert" class="text-accent">
@@ -203,7 +220,7 @@ async function submit() {
     </form>
     <template #footer="{ close }">
       <AppButton @click="close">{{ t('action.cancel') }}</AppButton>
-      <AppButton v-if="!stuck" type="submit" form="type-form" :variant="removing ? 'danger' : 'primary'">{{ t(removing ? 'action.delete' : 'action.save') }}</AppButton>
+      <AppButton v-if="!stuck" type="submit" form="type-form" :disabled="uploading" :variant="removing ? 'danger' : 'primary'">{{ t(removing ? 'action.delete' : 'action.save') }}</AppButton>
     </template>
   </AppDialog>
 </template>

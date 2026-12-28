@@ -395,6 +395,7 @@
   "bulk.values": "Nieuwe waarden kiezen",
   "bulk.watch": "Issues volgen",
   "bulk.what": "Wat wilt u doen?",
+  "category.nameWrong": "Voer een naam van 1 tot en met 255 tekens in.",
   "chart.hideTable": "Tabel verbergen",
   "chart.showTable": "Als tabel tonen",
   "columns.about": "Het bord toont deze kolommen. Een status die later aan de workflow wordt toegevoegd, heeft geen kolom totdat u er een kiest.",

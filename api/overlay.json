@@ -9487,6 +9487,38 @@
         "x-source": "Gidora's own operation",
         "x-gidora-item": "W8"
       }
+    },
+    "/rest/gidora/1/avatar": {
+      "put": {
+        "operationId": "setOwnAvatar",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "The number of one of the fixed drawings, 1 to 13."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {},
+          "400": {},
+          "401": {}
+        },
+        "x-source": "Gidora's own operation",
+        "x-gidora-item": "A16"
+      }
     }
   },
   "notificationSchemeProperties": {

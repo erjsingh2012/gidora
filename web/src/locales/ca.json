@@ -395,6 +395,7 @@
   "bulk.values": "Trieu els valors nous",
   "bulk.watch": "Segueix els tiquets",
   "bulk.what": "Què voleu fer?",
+  "category.nameWrong": "Introduïu un nom d’1 a 255 caràcters.",
   "chart.hideTable": "Amaga la taula",
   "chart.showTable": "Mostra com a taula",
   "columns.about": "El tauler mostra aquestes columnes. Si més endavant s’afegeix un estat al flux de treball, no tindrà columna fins que no n’hi trieu una.",

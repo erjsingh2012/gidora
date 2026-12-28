@@ -3,6 +3,7 @@ package projects
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"net/http"
@@ -24,6 +25,7 @@ import (
 	"github.com/occupysaas/gidora/internal/events"
 	"github.com/occupysaas/gidora/internal/httpapi"
 	"github.com/occupysaas/gidora/internal/metadata"
+	"github.com/occupysaas/gidora/internal/pictures"
 )
 
 // Service answers the project operations.
@@ -47,6 +49,7 @@ func (s *Service) Routes(mux *http.ServeMux) {
 	mux.HandleFunc("GET /rest/gidora/1/project/{projectIdOrKey}/group", s.Auth.Require(s.groups))
 	mux.HandleFunc("PUT "+member+"/{accountId}", s.Auth.Require(s.changeMembers))
 	mux.HandleFunc("DELETE "+member+"/{accountId}", s.Auth.Require(s.changeMembers))
+	s.detailRoutes(mux)
 }
 
 // Project is a project, as stored.
@@ -62,6 +65,9 @@ type Project struct {
 	ArchivedBy string
 	Types      []metadata.Type     // that it offers, in order
 	Priorities []metadata.Priority // that it offers, in order
+	// Avatar names the picture it shows: a fixed drawing or an upload.
+	Avatar   int64
+	Category *Category
 }
 
 func (p Project) API(origin string, viewer auth.User) api.Project {
@@ -75,6 +81,11 @@ func (p Project) API(origin string, viewer auth.User) api.Project {
 	}
 	if p.URL != "" {
 		out.Url = &p.URL
+	}
+	links := pictures.URLs(origin, "project", p.Avatar)
+	out.AvatarUrls = &api.AvatarUrlsBean{N16x16: new(links["16x16"]), N24x24: new(links["24x24"]), N32x32: new(links["32x32"]), N48x48: new(links["48x48"])}
+	if p.Category != nil {
+		out.ProjectCategory = new(p.Category.API(origin))
 	}
 	if p.Deleted != nil {
 		out.Deleted, out.DeletedDate = &yes, new(p.Deleted.UTC())
@@ -96,8 +107,8 @@ func selfLink(origin string, id int64) string {
 }
 
 const (
-	tables = " FROM projects p JOIN users u ON u.account_id = p.lead_account_id WHERE "
-	types  = `(SELECT json_agg(json_build_object('ID', t.id, 'Name', t.name, 'Description', t.description, 'Icon', t.icon, 'Level', t.level,
+	tables = " FROM projects p JOIN users u ON u.account_id = p.lead_account_id LEFT JOIN project_categories c ON c.id = p.category_id WHERE "
+	types  = `(SELECT json_agg(json_build_object('ID', t.id, 'Name', t.name, 'Description', t.description, 'Icon', t.avatar_id, 'Level', t.level,
 			'Default', t.id IS NOT DISTINCT FROM s.default_type_id) ORDER BY i.position, t.id)
 		FROM issue_type_schemes s JOIN issue_type_scheme_items i ON i.scheme_id = s.id JOIN issue_types t ON t.id = i.type_id
 		WHERE s.id = p.issue_type_scheme_id)`
@@ -134,14 +145,22 @@ func (p Project) Event(origin string, viewer auth.User) map[string]any {
 }
 
 func list(ctx context.Context, db metadata.Querier, where string, args ...any) ([]Project, error) {
-	rows, err := db.Query(ctx, "SELECT p.id, p.key, p.name, p.description, p.url, p.deleted_at, coalesce(p.deleted_by, ''), p.archived_at, coalesce(p.archived_by, ''), "+types+", "+priorities+", "+
+	rows, err := db.Query(ctx, "SELECT p.id, p.key, p.name, p.description, p.url, p.deleted_at, coalesce(p.deleted_by, ''), p.archived_at, coalesce(p.archived_by, ''), "+types+", "+priorities+", p.avatar_id, c.id, c.name, c.description, "+
 		auth.Columns+tables+where, args...)
 	if err != nil {
 		return nil, err
 	}
 	return pgx.CollectRows(rows, func(row pgx.CollectableRow) (p Project, err error) {
 		l := &p.Lead
-		err = row.Scan(&p.ID, &p.Key, &p.Name, &p.Description, &p.URL, &p.Deleted, &p.DeletedBy, &p.Archived, &p.ArchivedBy, &p.Types, &p.Priorities, &l.AccountID, &l.Email, &l.DisplayName, &l.Administrator, &l.Active, &l.TimeZone)
+		var category struct {
+			id                *int64
+			name, description *string
+		}
+		err = row.Scan(&p.ID, &p.Key, &p.Name, &p.Description, &p.URL, &p.Deleted, &p.DeletedBy, &p.Archived, &p.ArchivedBy, &p.Types, &p.Priorities,
+			&p.Avatar, &category.id, &category.name, &category.description, &l.AccountID, &l.Email, &l.DisplayName, &l.Administrator, &l.Active, &l.TimeZone)
+		if category.id != nil {
+			p.Category = &Category{ID: *category.id, Name: *category.name, Description: *category.description}
+		}
 		return p, err
 	})
 }
@@ -175,6 +194,9 @@ func (s *Service) Get(w http.ResponseWriter, r *http.Request, u auth.User) error
 	p, err := s.find(r, u)
 	if err != nil {
 		return err
+	}
+	if r.Method == http.MethodGet {
+		s.seen(r, u, p.ID)
 	}
 	out, origin := p.API(s.Auth.Origin(r), u), s.Auth.Origin(r)
 	if p.Archived != nil {
@@ -287,9 +309,14 @@ func (s *Service) search(w http.ResponseWriter, r *http.Request, u auth.User) er
 	}
 	live, deleted := !q.Has("status") || slices.Contains(q["status"], "live"), slices.Contains(q["status"], "deleted")
 	archived := slices.Contains(q["status"], "archived")
-	// Every project is of type software, and without a category.
-	none := q.Has("categoryId") ||
-		q.Has("typeKey") && !slices.Contains(strings.Split(q.Get("typeKey"), ","), "software")
+	// Every project is of type software.
+	none := q.Has("typeKey") && !slices.Contains(strings.Split(q.Get("typeKey"), ","), "software")
+	var category int64 // 0 is every category, and none
+	if q.Has("categoryId") {
+		if category, err = strconv.ParseInt(q.Get("categoryId"), 10, 64); err != nil || category <= 0 {
+			return httpapi.Fail(http.StatusBadRequest, "categoryId must be the ID of a category.")
+		}
+	}
 	var need access.Permission
 	switch q.Get("action") {
 	case "", "view", "browse":
@@ -305,13 +332,13 @@ func (s *Service) search(w http.ResponseWriter, r *http.Request, u auth.User) er
 		OR EXISTS (SELECT 1 FROM project_permissions g
 			WHERE g.project_id = p.id AND g.account_id = $1 AND g.permission = $8))
 		AND NOT $2 AND (strpos(lower(p.key), lower($3)) > 0 OR strpos(lower(p.name), lower($3)) > 0)
-		AND (NOT $4 OR p.id = ANY($5)) AND (NOT $6 OR p.key = ANY($7))`
-	args := []any{u.AccountID, none, q.Get("query"), len(ids) > 0, ids, len(keys) > 0, keys, need, live, deleted, archived}
+		AND (NOT $4 OR p.id = ANY($5)) AND (NOT $6 OR p.key = ANY($7)) AND ($12::bigint = 0 OR p.category_id = $12)`
+	args := []any{u.AccountID, none, q.Get("query"), len(ids) > 0, ids, len(keys) > 0, keys, need, live, deleted, archived, category}
 	var total int64
 	if err := s.DB.QueryRow(r.Context(), "SELECT count(*)"+tables+where, args...).Scan(&total); err != nil {
 		return err
 	}
-	found, err := s.list(r.Context(), where+" ORDER BY "+order+" "+direction+", p.id LIMIT $12 OFFSET $13", append(args, maxResults, startAt)...)
+	found, err := s.list(r.Context(), where+" ORDER BY "+order+" "+direction+", p.id LIMIT $13 OFFSET $14", append(args, maxResults, startAt)...)
 	if err != nil {
 		return err
 	}
@@ -346,7 +373,40 @@ var validKey = regexp.MustCompile(`^[A-Z][A-Z0-9]{1,9}$`)
 func ValidKey(key string) bool { return validKey.MatchString(key) }
 
 // change holds the fields that create and update share. Nil leaves one alone.
-type change struct{ key, name, description, url, lead *string }
+type change struct {
+	key, name, description, url, lead *string
+	avatar                            *int64
+	// setCategory says whether category is meant: nil then takes it away.
+	setCategory bool
+	category    *int64
+}
+
+// apply checks the category and the picture of c in tx, where the project
+// (0 for a new one) is locked, and gives them to it.
+func (c change) apply(ctx context.Context, tx pgx.Tx, project int64) error {
+	if c.setCategory && c.category != nil {
+		var id int64
+		err := tx.QueryRow(ctx, "SELECT id FROM project_categories WHERE id = $1 FOR KEY SHARE", *c.category).Scan(&id)
+		if errors.Is(err, pgx.ErrNoRows) {
+			return httpapi.Invalid(map[string]string{"categoryId": "Choose an existing category."})
+		}
+		if err != nil {
+			return err
+		}
+	}
+	if c.avatar != nil {
+		ok, err := pictures.Mine(ctx, tx, "project", strconv.FormatInt(project, 10), *c.avatar)
+		if err != nil {
+			return err
+		}
+		if !ok {
+			return httpapi.Invalid(map[string]string{"avatarId": "Choose one of the fixed avatars or one of the project's own."})
+		}
+	}
+	_, err := tx.Exec(ctx, `UPDATE projects SET avatar_id = coalesce($2, avatar_id), category_id = CASE WHEN $3 THEN $4 ELSE category_id END
+		WHERE id = $1`, project, c.avatar, c.setCategory, c.category)
+	return err
+}
 
 // check trims the name and returns what is wrong.
 func (c *change) check() map[string]string {
@@ -378,7 +438,8 @@ func (s *Service) create(w http.ResponseWriter, r *http.Request, u auth.User) er
 	if err != nil {
 		return err
 	}
-	c := change{key: &body.Key, name: &body.Name, description: body.Description, url: body.Url, lead: body.LeadAccountId}
+	c := change{key: &body.Key, name: &body.Name, description: body.Description, url: body.Url, lead: body.LeadAccountId,
+		avatar: body.AvatarId, setCategory: body.CategoryId != nil, category: body.CategoryId}
 	if c.lead == nil {
 		c.lead = &u.AccountID
 	}
@@ -399,6 +460,9 @@ func (s *Service) create(w http.ResponseWriter, r *http.Request, u auth.User) er
 		if err != nil {
 			return 0, err
 		}
+		if err := c.apply(r.Context(), tx, id); err != nil {
+			return 0, err
+		}
 		return id, chooseNotifications(r.Context(), tx, u, id, body.NotificationScheme)
 	})
 	if err != nil {
@@ -414,12 +478,23 @@ func (s *Service) update(w http.ResponseWriter, r *http.Request, u auth.User) er
 	if err != nil {
 		return err
 	}
-	body, err := httpapi.Read[api.UpdateProjectDetails](w, r)
+	body, err := httpapi.Read[struct {
+		api.UpdateProjectDetails
+		// null takes the category away, which an *int64 can't tell from leaving it out.
+		CategoryID json.RawMessage `json:"categoryId"`
+	}](w, r)
 	if err != nil {
 		return err
 	}
-	c := change{key: body.Key, name: body.Name, description: body.Description, url: body.Url, lead: body.LeadAccountId}
-	if errs := c.check(); len(errs) > 0 {
+	c := change{key: body.Key, name: body.Name, description: body.Description, url: body.Url, lead: body.LeadAccountId,
+		avatar: body.AvatarId, setCategory: len(body.CategoryID) > 0}
+	errs := c.check()
+	if c.setCategory && string(body.CategoryID) != "null" {
+		if err := json.Unmarshal(body.CategoryID, &c.category); err != nil {
+			errs["categoryId"] = "Send the ID of a category, or null."
+		}
+	}
+	if len(errs) > 0 {
 		return httpapi.Invalid(errs)
 	}
 	err = s.save(r.Context(), u, p.ID, c.lead, func(tx pgx.Tx) (int64, error) {
@@ -433,6 +508,9 @@ func (s *Service) update(w http.ResponseWriter, r *http.Request, u auth.User) er
 		WHERE id = $1 AND id IN (SELECT visible_projects($7))`,
 			p.ID, c.key, c.name, c.description, c.url, c.lead, u.AccountID)
 		if err != nil {
+			return 0, err
+		}
+		if err := c.apply(r.Context(), tx, p.ID); err != nil {
 			return 0, err
 		}
 		return p.ID, chooseNotifications(r.Context(), tx, u, p.ID, body.NotificationScheme)

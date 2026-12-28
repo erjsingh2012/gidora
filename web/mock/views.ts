@@ -15,6 +15,7 @@ import { securityOf, serverDefault, voterIds, watcherIds, projectGroups, typesOf
 import { notFound } from './errors.ts'
 import { boardName } from './boards.ts'
 import { boardType, presentSprint } from './sprints.ts'
+import { avatarLinks, categoryReply, ownerLinks } from './projectDetails.ts'
 
 type S = components['schemas']
 
@@ -28,8 +29,6 @@ export function readers(state: State, { type, value }: NonNullable<MockComment['
 
 export function views(state: State, origin: string) {
   const api = `${origin}/rest/api/3`
-  // Avatars use the web app's own files; there are none yet.
-  const avatarUrls = { '16x16': `${origin}/`, '24x24': `${origin}/`, '32x32': `${origin}/`, '48x48': `${origin}/` }
 
   const user = (u: MockUser): S['User'] => ({
     self: `${api}/user?accountId=${u.accountId}`,
@@ -39,7 +38,7 @@ export function views(state: State, origin: string) {
     emailAddress: state.admins.has(state.me) || state.me === u.accountId ? u.emailAddress : undefined,
     active: u.active,
     timeZone: (state.admins.has(state.me) || state.me === u.accountId) && state.schedules.get(u.accountId)?.timeZone || 'UTC',
-    avatarUrls,
+    avatarUrls: ownerLinks(api, 'user', u.accountId),
   })
   const userDetails = (u: MockUser): S['UserDetails'] => ({
     self: `${api}/user?accountId=${u.accountId}`,
@@ -49,7 +48,7 @@ export function views(state: State, origin: string) {
     emailAddress: state.admins.has(state.me) || state.me === u.accountId ? u.emailAddress : undefined,
     active: u.active,
     timeZone: (state.admins.has(state.me) || state.me === u.accountId) && state.schedules.get(u.accountId)?.timeZone || 'UTC',
-    avatarUrls,
+    avatarUrls: ownerLinks(api, 'user', u.accountId),
   })
   const findUser = (id: string | null) => state.users.find((u) => u.accountId === id)
   const person = (id: string | null) => {
@@ -70,7 +69,8 @@ export function views(state: State, origin: string) {
     style: 'classic',
     isPrivate: false,
     issueTypes: typesOf(state, p.id).map((t) => issueType(t.id)),
-    avatarUrls,
+    avatarUrls: avatarLinks(api, 'project', p.avatarId ?? 1),
+    ...(p.categoryId && state.categories.some((c) => c.id === p.categoryId) && { projectCategory: categoryReply(api, state.categories.find((c) => c.id === p.categoryId)!) }),
     ...(p.archived && { archived: true, archivedDate: p.archived.date, archivedBy: person(p.archived.by) ?? undefined }),
   })
   const category = (id: number): S['StatusCategory'] => ({

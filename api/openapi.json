@@ -3583,6 +3583,50 @@
         "x-gidora-item": "A22"
       }
     },
+    "/rest/api/3/avatar/{type}/system": {
+      "get": {
+        "operationId": "getAllSystemAvatars",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "type",
+            "required": true,
+            "schema": {
+              "enum": [
+                "issuetype",
+                "project",
+                "user",
+                "priority"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemAvatars"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "x-oauth-scopes": [
+          "manage:jira-configuration"
+        ],
+        "x-source": "https://developer.atlassian.com/cloud/jira/platform/swagger-v3.v3.json (getAllSystemAvatars)",
+        "x-gidora-item": "A16"
+      }
+    },
     "/rest/api/3/bulk/issues/delete": {
       "post": {
         "operationId": "submitBulkDelete",
@@ -15913,6 +15957,85 @@
         "x-gidora-item": "A5"
       }
     },
+    "/rest/api/3/issuetype/{id}/avatar2": {
+      "post": {
+        "operationId": "createIssueTypeAvatar",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "x",
+            "schema": {
+              "default": 0,
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "y",
+            "schema": {
+              "default": 0,
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "size",
+            "required": true,
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "*/*": {
+              "schema": {}
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Avatar"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        },
+        "x-oauth-scopes": [
+          "manage:jira-configuration"
+        ],
+        "x-source": "https://developer.atlassian.com/cloud/jira/platform/swagger-v3.v3.json (createIssueTypeAvatar)",
+        "x-gidora-item": "A16"
+      }
+    },
     "/rest/api/3/issuetype/{issueTypeId}/properties": {
       "get": {
         "operationId": "getIssueTypePropertyKeys",
@@ -20206,6 +20329,56 @@
         "x-gidora-item": "C3"
       }
     },
+    "/rest/api/3/project/recent": {
+      "get": {
+        "operationId": "getRecent",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "expand",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "properties",
+            "schema": {
+              "items": {
+                "$ref": "#/components/schemas/StringList"
+              },
+              "type": "array"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Project"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        },
+        "x-oauth-scopes": [
+          "read:jira-work"
+        ],
+        "x-source": "https://developer.atlassian.com/cloud/jira/platform/swagger-v3.v3.json (getRecent)",
+        "x-gidora-item": "A16"
+      }
+    },
     "/rest/api/3/project/search": {
       "get": {
         "operationId": "searchProjects",
@@ -20400,6 +20573,149 @@
         "x-gidora-item": "C3"
       }
     },
+    "/rest/api/3/project/type": {
+      "get": {
+        "operationId": "getAllProjectTypes",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ProjectType"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        },
+        "x-oauth-scopes": [
+          "read:jira-work"
+        ],
+        "x-source": "https://developer.atlassian.com/cloud/jira/platform/swagger-v3.v3.json (getAllProjectTypes)",
+        "x-gidora-item": "A16"
+      }
+    },
+    "/rest/api/3/project/type/accessible": {
+      "get": {
+        "operationId": "getAllAccessibleProjectTypes",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ProjectType"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "x-oauth-scopes": [
+          "read:jira-work"
+        ],
+        "x-source": "https://developer.atlassian.com/cloud/jira/platform/swagger-v3.v3.json (getAllAccessibleProjectTypes)",
+        "x-gidora-item": "A16"
+      }
+    },
+    "/rest/api/3/project/type/{projectTypeKey}": {
+      "get": {
+        "operationId": "getProjectTypeByKey",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "projectTypeKey",
+            "required": true,
+            "schema": {
+              "enum": [
+                "software",
+                "service_desk",
+                "business",
+                "product_discovery"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectType"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        },
+        "x-oauth-scopes": [
+          "read:jira-work"
+        ],
+        "x-source": "https://developer.atlassian.com/cloud/jira/platform/swagger-v3.v3.json (getProjectTypeByKey)",
+        "x-gidora-item": "A16"
+      }
+    },
+    "/rest/api/3/project/type/{projectTypeKey}/accessible": {
+      "get": {
+        "operationId": "getAccessibleProjectTypeByKey",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "projectTypeKey",
+            "required": true,
+            "schema": {
+              "enum": [
+                "software",
+                "service_desk",
+                "business",
+                "product_discovery"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectType"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        },
+        "x-oauth-scopes": [
+          "read:jira-work"
+        ],
+        "x-source": "https://developer.atlassian.com/cloud/jira/platform/swagger-v3.v3.json (getAccessibleProjectTypeByKey)",
+        "x-gidora-item": "A16"
+      }
+    },
     "/rest/api/3/project/{projectIdOrKey}": {
       "get": {
         "operationId": "getProject",
@@ -20592,6 +20908,215 @@
         ],
         "x-source": "https://developer.atlassian.com/cloud/jira/platform/swagger-v3.v3.json (archiveProject)",
         "x-gidora-item": "A17"
+      }
+    },
+    "/rest/api/3/project/{projectIdOrKey}/avatar": {
+      "put": {
+        "operationId": "updateProjectAvatar",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "projectIdOrKey",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Avatar"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "No Content"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        },
+        "x-oauth-scopes": [
+          "manage:jira-project"
+        ],
+        "x-source": "https://developer.atlassian.com/cloud/jira/platform/swagger-v3.v3.json (updateProjectAvatar)",
+        "x-gidora-item": "A16"
+      }
+    },
+    "/rest/api/3/project/{projectIdOrKey}/avatar/{id}": {
+      "delete": {
+        "operationId": "deleteProjectAvatar",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "projectIdOrKey",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        },
+        "x-oauth-scopes": [
+          "manage:jira-project"
+        ],
+        "x-source": "https://developer.atlassian.com/cloud/jira/platform/swagger-v3.v3.json (deleteProjectAvatar)",
+        "x-gidora-item": "A16"
+      }
+    },
+    "/rest/api/3/project/{projectIdOrKey}/avatar2": {
+      "post": {
+        "operationId": "createProjectAvatar",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "projectIdOrKey",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "x",
+            "schema": {
+              "default": 0,
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "y",
+            "schema": {
+              "default": 0,
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "size",
+            "schema": {
+              "default": 0,
+              "format": "int32",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "*/*": {
+              "schema": {}
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Avatar"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        },
+        "x-oauth-scopes": [
+          "manage:jira-project"
+        ],
+        "x-source": "https://developer.atlassian.com/cloud/jira/platform/swagger-v3.v3.json (createProjectAvatar)",
+        "x-gidora-item": "A16"
+      }
+    },
+    "/rest/api/3/project/{projectIdOrKey}/avatars": {
+      "get": {
+        "operationId": "getAllProjectAvatars",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "projectIdOrKey",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectAvatars"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        },
+        "x-oauth-scopes": [
+          "read:jira-work"
+        ],
+        "x-source": "https://developer.atlassian.com/cloud/jira/platform/swagger-v3.v3.json (getAllProjectAvatars)",
+        "x-gidora-item": "A16"
       }
     },
     "/rest/api/3/project/{projectIdOrKey}/component": {
@@ -21786,6 +22311,203 @@
         "x-gidora-item": "P7"
       }
     },
+    "/rest/api/3/projectCategory": {
+      "get": {
+        "operationId": "getAllProjectCategories",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ProjectCategory"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        },
+        "x-oauth-scopes": [
+          "read:jira-work"
+        ],
+        "x-source": "https://developer.atlassian.com/cloud/jira/platform/swagger-v3.v3.json (getAllProjectCategories)",
+        "x-gidora-item": "A16"
+      },
+      "post": {
+        "operationId": "createProjectCategory",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProjectCategory"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectCategory"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "Conflict"
+          }
+        },
+        "x-oauth-scopes": [
+          "manage:jira-project"
+        ],
+        "x-source": "https://developer.atlassian.com/cloud/jira/platform/swagger-v3.v3.json (createProjectCategory)",
+        "x-gidora-item": "A16"
+      }
+    },
+    "/rest/api/3/projectCategory/{id}": {
+      "delete": {
+        "operationId": "removeProjectCategory",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        },
+        "x-oauth-scopes": [
+          "manage:jira-project"
+        ],
+        "x-source": "https://developer.atlassian.com/cloud/jira/platform/swagger-v3.v3.json (removeProjectCategory)",
+        "x-gidora-item": "A16"
+      },
+      "get": {
+        "operationId": "getProjectCategoryById",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectCategory"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        },
+        "x-oauth-scopes": [
+          "read:jira-work"
+        ],
+        "x-source": "https://developer.atlassian.com/cloud/jira/platform/swagger-v3.v3.json (getProjectCategoryById)",
+        "x-gidora-item": "A16"
+      },
+      "put": {
+        "operationId": "updateProjectCategory",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProjectCategory"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdatedProjectCategory"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        },
+        "x-oauth-scopes": [
+          "manage:jira-project"
+        ],
+        "x-source": "https://developer.atlassian.com/cloud/jira/platform/swagger-v3.v3.json (updateProjectCategory)",
+        "x-gidora-item": "A16"
+      }
+    },
     "/rest/api/3/projects/fields": {
       "get": {
         "operationId": "getProjectFields",
@@ -21872,6 +22594,115 @@
         ],
         "x-source": "https://developer.atlassian.com/cloud/jira/platform/swagger-v3.v3.json (getProjectFields)",
         "x-gidora-item": "A20"
+      }
+    },
+    "/rest/api/3/projectvalidate/key": {
+      "get": {
+        "operationId": "validateProjectKey",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "key",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorCollection"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        },
+        "x-oauth-scopes": [
+          "read:jira-work"
+        ],
+        "x-source": "https://developer.atlassian.com/cloud/jira/platform/swagger-v3.v3.json (validateProjectKey)",
+        "x-gidora-item": "A16"
+      }
+    },
+    "/rest/api/3/projectvalidate/validProjectKey": {
+      "get": {
+        "operationId": "getValidProjectKey",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "key",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        },
+        "x-oauth-scopes": [
+          "read:jira-work"
+        ],
+        "x-source": "https://developer.atlassian.com/cloud/jira/platform/swagger-v3.v3.json (getValidProjectKey)",
+        "x-gidora-item": "A16"
+      }
+    },
+    "/rest/api/3/projectvalidate/validProjectName": {
+      "get": {
+        "operationId": "getValidProjectName",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        },
+        "x-oauth-scopes": [
+          "read:jira-work"
+        ],
+        "x-source": "https://developer.atlassian.com/cloud/jira/platform/swagger-v3.v3.json (getValidProjectName)",
+        "x-gidora-item": "A16"
       }
     },
     "/rest/api/3/resolution": {
@@ -24876,6 +25707,559 @@
         ],
         "x-source": "https://developer.atlassian.com/cloud/jira/platform/swagger-v3.v3.json (cancelTask)",
         "x-gidora-item": "A14"
+      }
+    },
+    "/rest/api/3/universal_avatar/type/{type}/owner/{entityId}": {
+      "get": {
+        "operationId": "getAvatars",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "type",
+            "required": true,
+            "schema": {
+              "enum": [
+                "project",
+                "issuetype",
+                "priority"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "entityId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Avatars"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        },
+        "x-oauth-scopes": [
+          "manage:jira-configuration"
+        ],
+        "x-source": "https://developer.atlassian.com/cloud/jira/platform/swagger-v3.v3.json (getAvatars)",
+        "x-gidora-item": "A16"
+      },
+      "post": {
+        "operationId": "storeAvatar",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "type",
+            "required": true,
+            "schema": {
+              "enum": [
+                "project",
+                "issuetype",
+                "priority"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "entityId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "x",
+            "schema": {
+              "default": 0,
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "y",
+            "schema": {
+              "default": 0,
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "size",
+            "required": true,
+            "schema": {
+              "default": 0,
+              "format": "int32",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "*/*": {
+              "schema": {}
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Avatar"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        },
+        "x-oauth-scopes": [
+          "manage:jira-configuration"
+        ],
+        "x-source": "https://developer.atlassian.com/cloud/jira/platform/swagger-v3.v3.json (storeAvatar)",
+        "x-gidora-item": "A16"
+      }
+    },
+    "/rest/api/3/universal_avatar/type/{type}/owner/{owningObjectId}/avatar/{id}": {
+      "delete": {
+        "operationId": "deleteAvatar",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "type",
+            "required": true,
+            "schema": {
+              "enum": [
+                "project",
+                "issuetype",
+                "priority"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "owningObjectId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        },
+        "x-oauth-scopes": [
+          "manage:jira-configuration"
+        ],
+        "x-source": "https://developer.atlassian.com/cloud/jira/platform/swagger-v3.v3.json (deleteAvatar)",
+        "x-gidora-item": "A16"
+      }
+    },
+    "/rest/api/3/universal_avatar/view/type/{type}": {
+      "get": {
+        "operationId": "getAvatarImageByType",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "type",
+            "required": true,
+            "schema": {
+              "enum": [
+                "issuetype",
+                "project",
+                "priority"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "size",
+            "schema": {
+              "enum": [
+                "xsmall",
+                "small",
+                "medium",
+                "large",
+                "xlarge"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "schema": {
+              "enum": [
+                "png",
+                "svg"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StreamingResponseBody"
+                }
+              },
+              "image/png": {},
+              "image/svg+xml": {}
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "*/*": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorCollection"
+                }
+              },
+              "image/png": {},
+              "image/svg+xml": {}
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "*/*": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorCollection"
+                }
+              },
+              "image/png": {},
+              "image/svg+xml": {}
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "*/*": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorCollection"
+                }
+              },
+              "image/png": {},
+              "image/svg+xml": {}
+            },
+            "description": "Not Found"
+          }
+        },
+        "x-oauth-scopes": [
+          "read:jira-work"
+        ],
+        "x-source": "https://developer.atlassian.com/cloud/jira/platform/swagger-v3.v3.json (getAvatarImageByType)",
+        "x-gidora-item": "A16"
+      }
+    },
+    "/rest/api/3/universal_avatar/view/type/{type}/avatar/{id}": {
+      "get": {
+        "operationId": "getAvatarImageByID",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "type",
+            "required": true,
+            "schema": {
+              "enum": [
+                "issuetype",
+                "project",
+                "priority"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "size",
+            "schema": {
+              "enum": [
+                "xsmall",
+                "small",
+                "medium",
+                "large",
+                "xlarge"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "schema": {
+              "enum": [
+                "png",
+                "svg"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StreamingResponseBody"
+                }
+              },
+              "image/png": {},
+              "image/svg+xml": {}
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "*/*": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorCollection"
+                }
+              },
+              "image/png": {},
+              "image/svg+xml": {}
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "*/*": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorCollection"
+                }
+              },
+              "image/png": {},
+              "image/svg+xml": {}
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "*/*": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorCollection"
+                }
+              },
+              "image/png": {},
+              "image/svg+xml": {}
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "*/*": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorCollection"
+                }
+              },
+              "image/png": {},
+              "image/svg+xml": {}
+            },
+            "description": "Not Found"
+          }
+        },
+        "x-oauth-scopes": [
+          "read:jira-work"
+        ],
+        "x-source": "https://developer.atlassian.com/cloud/jira/platform/swagger-v3.v3.json (getAvatarImageByID)",
+        "x-gidora-item": "A16"
+      }
+    },
+    "/rest/api/3/universal_avatar/view/type/{type}/owner/{entityId}": {
+      "get": {
+        "operationId": "getAvatarImageByOwner",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "type",
+            "required": true,
+            "schema": {
+              "enum": [
+                "issuetype",
+                "project",
+                "priority"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "entityId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "size",
+            "schema": {
+              "enum": [
+                "xsmall",
+                "small",
+                "medium",
+                "large",
+                "xlarge"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "schema": {
+              "enum": [
+                "png",
+                "svg"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StreamingResponseBody"
+                }
+              },
+              "image/png": {},
+              "image/svg+xml": {}
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "*/*": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorCollection"
+                }
+              },
+              "image/png": {},
+              "image/svg+xml": {}
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "*/*": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorCollection"
+                }
+              },
+              "image/png": {},
+              "image/svg+xml": {}
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "*/*": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorCollection"
+                }
+              },
+              "image/png": {},
+              "image/svg+xml": {}
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "*/*": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorCollection"
+                }
+              },
+              "image/png": {},
+              "image/svg+xml": {}
+            },
+            "description": "Not Found"
+          }
+        },
+        "x-oauth-scopes": [
+          "read:jira-work"
+        ],
+        "x-source": "https://developer.atlassian.com/cloud/jira/platform/swagger-v3.v3.json (getAvatarImageByOwner)",
+        "x-gidora-item": "A16"
       }
     },
     "/rest/api/3/user": {
@@ -32588,6 +33972,44 @@
         },
         "x-source": "Gidora's own operation",
         "x-gidora-item": "N1"
+      }
+    },
+    "/rest/gidora/1/avatar": {
+      "put": {
+        "operationId": "setOwnAvatar",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "The number of one of the fixed drawings, 1 to 13."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        },
+        "x-source": "Gidora's own operation",
+        "x-gidora-item": "A16"
       }
     },
     "/rest/gidora/1/board/{boardId}": {
@@ -40631,6 +42053,47 @@
         ],
         "type": "object"
       },
+      "Avatar": {
+        "additionalProperties": true,
+        "properties": {
+          "fileName": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "isDeletable": {
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "isSelected": {
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "isSystemAvatar": {
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "owner": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "urls": {
+            "additionalProperties": {
+              "format": "uri",
+              "readOnly": true,
+              "type": "string"
+            },
+            "readOnly": true,
+            "type": "object"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
       "AvatarUrlsBean": {
         "additionalProperties": false,
         "properties": {
@@ -40649,6 +42112,26 @@
           "48x48": {
             "format": "uri",
             "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Avatars": {
+        "additionalProperties": false,
+        "properties": {
+          "custom": {
+            "items": {
+              "$ref": "#/components/schemas/Avatar"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "system": {
+            "items": {
+              "$ref": "#/components/schemas/Avatar"
+            },
+            "readOnly": true,
+            "type": "array"
           }
         },
         "type": "object"
@@ -54099,6 +55582,26 @@
         ],
         "type": "object"
       },
+      "ProjectAvatars": {
+        "additionalProperties": false,
+        "properties": {
+          "custom": {
+            "items": {
+              "$ref": "#/components/schemas/Avatar"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "system": {
+            "items": {
+              "$ref": "#/components/schemas/Avatar"
+            },
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
       "ProjectBoard": {
         "type": "object",
         "required": [
@@ -54940,6 +56443,32 @@
         "properties": {
           "accountId": {
             "maxLength": 128,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ProjectType": {
+        "additionalProperties": false,
+        "properties": {
+          "color": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "descriptionI18nKey": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "formattedKey": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "icon": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "key": {
             "readOnly": true,
             "type": "string"
           }
@@ -58971,6 +60500,10 @@
         },
         "type": "object"
       },
+      "StreamingResponseBody": {
+        "additionalProperties": false,
+        "type": "object"
+      },
       "StringList": {
         "additionalProperties": false,
         "type": "object"
@@ -59038,6 +60571,19 @@
           "summaryText": {
             "readOnly": true,
             "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "SystemAvatars": {
+        "additionalProperties": false,
+        "properties": {
+          "system": {
+            "items": {
+              "$ref": "#/components/schemas/Avatar"
+            },
+            "readOnly": true,
+            "type": "array"
           }
         },
         "type": "object"

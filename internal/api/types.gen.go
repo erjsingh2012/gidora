@@ -4738,6 +4738,30 @@ func (e ToggleFeatures200JSONResponseBodyFeaturesState) Valid() bool {
 	}
 }
 
+// Defines values for GetAllSystemAvatarsParamsType.
+const (
+	GetAllSystemAvatarsParamsTypeIssuetype GetAllSystemAvatarsParamsType = "issuetype"
+	GetAllSystemAvatarsParamsTypePriority  GetAllSystemAvatarsParamsType = "priority"
+	GetAllSystemAvatarsParamsTypeProject   GetAllSystemAvatarsParamsType = "project"
+	GetAllSystemAvatarsParamsTypeUser      GetAllSystemAvatarsParamsType = "user"
+)
+
+// Valid indicates whether the value is a known member of the GetAllSystemAvatarsParamsType enum.
+func (e GetAllSystemAvatarsParamsType) Valid() bool {
+	switch e {
+	case GetAllSystemAvatarsParamsTypeIssuetype:
+		return true
+	case GetAllSystemAvatarsParamsTypePriority:
+		return true
+	case GetAllSystemAvatarsParamsTypeProject:
+		return true
+	case GetAllSystemAvatarsParamsTypeUser:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for FindComponentsForProjectsParamsOrderBy.
 const (
 	FindComponentsForProjectsParamsOrderByDescription      FindComponentsForProjectsParamsOrderBy = "description"
@@ -5073,73 +5097,73 @@ func (e GetFiltersPaginatedParamsOrderBy) Valid() bool {
 
 // Defines values for FindUsersAndGroupsParamsAvatarSize.
 const (
-	Large      FindUsersAndGroupsParamsAvatarSize = "large"
-	Large2x    FindUsersAndGroupsParamsAvatarSize = "large@2x"
-	Large3x    FindUsersAndGroupsParamsAvatarSize = "large@3x"
-	Medium     FindUsersAndGroupsParamsAvatarSize = "medium"
-	Medium2x   FindUsersAndGroupsParamsAvatarSize = "medium@2x"
-	Medium3x   FindUsersAndGroupsParamsAvatarSize = "medium@3x"
-	Small      FindUsersAndGroupsParamsAvatarSize = "small"
-	Small2x    FindUsersAndGroupsParamsAvatarSize = "small@2x"
-	Small3x    FindUsersAndGroupsParamsAvatarSize = "small@3x"
-	Xlarge     FindUsersAndGroupsParamsAvatarSize = "xlarge"
-	Xlarge2x   FindUsersAndGroupsParamsAvatarSize = "xlarge@2x"
-	Xlarge3x   FindUsersAndGroupsParamsAvatarSize = "xlarge@3x"
-	Xsmall     FindUsersAndGroupsParamsAvatarSize = "xsmall"
-	Xsmall2x   FindUsersAndGroupsParamsAvatarSize = "xsmall@2x"
-	Xsmall3x   FindUsersAndGroupsParamsAvatarSize = "xsmall@3x"
-	Xxlarge    FindUsersAndGroupsParamsAvatarSize = "xxlarge"
-	Xxlarge2x  FindUsersAndGroupsParamsAvatarSize = "xxlarge@2x"
-	Xxlarge3x  FindUsersAndGroupsParamsAvatarSize = "xxlarge@3x"
-	Xxxlarge   FindUsersAndGroupsParamsAvatarSize = "xxxlarge"
-	Xxxlarge2x FindUsersAndGroupsParamsAvatarSize = "xxxlarge@2x"
-	Xxxlarge3x FindUsersAndGroupsParamsAvatarSize = "xxxlarge@3x"
+	FindUsersAndGroupsParamsAvatarSizeLarge      FindUsersAndGroupsParamsAvatarSize = "large"
+	FindUsersAndGroupsParamsAvatarSizeLarge2x    FindUsersAndGroupsParamsAvatarSize = "large@2x"
+	FindUsersAndGroupsParamsAvatarSizeLarge3x    FindUsersAndGroupsParamsAvatarSize = "large@3x"
+	FindUsersAndGroupsParamsAvatarSizeMedium     FindUsersAndGroupsParamsAvatarSize = "medium"
+	FindUsersAndGroupsParamsAvatarSizeMedium2x   FindUsersAndGroupsParamsAvatarSize = "medium@2x"
+	FindUsersAndGroupsParamsAvatarSizeMedium3x   FindUsersAndGroupsParamsAvatarSize = "medium@3x"
+	FindUsersAndGroupsParamsAvatarSizeSmall      FindUsersAndGroupsParamsAvatarSize = "small"
+	FindUsersAndGroupsParamsAvatarSizeSmall2x    FindUsersAndGroupsParamsAvatarSize = "small@2x"
+	FindUsersAndGroupsParamsAvatarSizeSmall3x    FindUsersAndGroupsParamsAvatarSize = "small@3x"
+	FindUsersAndGroupsParamsAvatarSizeXlarge     FindUsersAndGroupsParamsAvatarSize = "xlarge"
+	FindUsersAndGroupsParamsAvatarSizeXlarge2x   FindUsersAndGroupsParamsAvatarSize = "xlarge@2x"
+	FindUsersAndGroupsParamsAvatarSizeXlarge3x   FindUsersAndGroupsParamsAvatarSize = "xlarge@3x"
+	FindUsersAndGroupsParamsAvatarSizeXsmall     FindUsersAndGroupsParamsAvatarSize = "xsmall"
+	FindUsersAndGroupsParamsAvatarSizeXsmall2x   FindUsersAndGroupsParamsAvatarSize = "xsmall@2x"
+	FindUsersAndGroupsParamsAvatarSizeXsmall3x   FindUsersAndGroupsParamsAvatarSize = "xsmall@3x"
+	FindUsersAndGroupsParamsAvatarSizeXxlarge    FindUsersAndGroupsParamsAvatarSize = "xxlarge"
+	FindUsersAndGroupsParamsAvatarSizeXxlarge2x  FindUsersAndGroupsParamsAvatarSize = "xxlarge@2x"
+	FindUsersAndGroupsParamsAvatarSizeXxlarge3x  FindUsersAndGroupsParamsAvatarSize = "xxlarge@3x"
+	FindUsersAndGroupsParamsAvatarSizeXxxlarge   FindUsersAndGroupsParamsAvatarSize = "xxxlarge"
+	FindUsersAndGroupsParamsAvatarSizeXxxlarge2x FindUsersAndGroupsParamsAvatarSize = "xxxlarge@2x"
+	FindUsersAndGroupsParamsAvatarSizeXxxlarge3x FindUsersAndGroupsParamsAvatarSize = "xxxlarge@3x"
 )
 
 // Valid indicates whether the value is a known member of the FindUsersAndGroupsParamsAvatarSize enum.
 func (e FindUsersAndGroupsParamsAvatarSize) Valid() bool {
 	switch e {
-	case Large:
+	case FindUsersAndGroupsParamsAvatarSizeLarge:
 		return true
-	case Large2x:
+	case FindUsersAndGroupsParamsAvatarSizeLarge2x:
 		return true
-	case Large3x:
+	case FindUsersAndGroupsParamsAvatarSizeLarge3x:
 		return true
-	case Medium:
+	case FindUsersAndGroupsParamsAvatarSizeMedium:
 		return true
-	case Medium2x:
+	case FindUsersAndGroupsParamsAvatarSizeMedium2x:
 		return true
-	case Medium3x:
+	case FindUsersAndGroupsParamsAvatarSizeMedium3x:
 		return true
-	case Small:
+	case FindUsersAndGroupsParamsAvatarSizeSmall:
 		return true
-	case Small2x:
+	case FindUsersAndGroupsParamsAvatarSizeSmall2x:
 		return true
-	case Small3x:
+	case FindUsersAndGroupsParamsAvatarSizeSmall3x:
 		return true
-	case Xlarge:
+	case FindUsersAndGroupsParamsAvatarSizeXlarge:
 		return true
-	case Xlarge2x:
+	case FindUsersAndGroupsParamsAvatarSizeXlarge2x:
 		return true
-	case Xlarge3x:
+	case FindUsersAndGroupsParamsAvatarSizeXlarge3x:
 		return true
-	case Xsmall:
+	case FindUsersAndGroupsParamsAvatarSizeXsmall:
 		return true
-	case Xsmall2x:
+	case FindUsersAndGroupsParamsAvatarSizeXsmall2x:
 		return true
-	case Xsmall3x:
+	case FindUsersAndGroupsParamsAvatarSizeXsmall3x:
 		return true
-	case Xxlarge:
+	case FindUsersAndGroupsParamsAvatarSizeXxlarge:
 		return true
-	case Xxlarge2x:
+	case FindUsersAndGroupsParamsAvatarSizeXxlarge2x:
 		return true
-	case Xxlarge3x:
+	case FindUsersAndGroupsParamsAvatarSizeXxlarge3x:
 		return true
-	case Xxxlarge:
+	case FindUsersAndGroupsParamsAvatarSizeXxxlarge:
 		return true
-	case Xxxlarge2x:
+	case FindUsersAndGroupsParamsAvatarSizeXxxlarge2x:
 		return true
-	case Xxxlarge3x:
+	case FindUsersAndGroupsParamsAvatarSizeXxxlarge3x:
 		return true
 	default:
 		return false
@@ -5488,6 +5512,54 @@ func (e SearchProjectsParamsStatus) Valid() bool {
 	}
 }
 
+// Defines values for GetProjectTypeByKeyParamsProjectTypeKey.
+const (
+	GetProjectTypeByKeyParamsProjectTypeKeyBusiness         GetProjectTypeByKeyParamsProjectTypeKey = "business"
+	GetProjectTypeByKeyParamsProjectTypeKeyProductDiscovery GetProjectTypeByKeyParamsProjectTypeKey = "product_discovery"
+	GetProjectTypeByKeyParamsProjectTypeKeyServiceDesk      GetProjectTypeByKeyParamsProjectTypeKey = "service_desk"
+	GetProjectTypeByKeyParamsProjectTypeKeySoftware         GetProjectTypeByKeyParamsProjectTypeKey = "software"
+)
+
+// Valid indicates whether the value is a known member of the GetProjectTypeByKeyParamsProjectTypeKey enum.
+func (e GetProjectTypeByKeyParamsProjectTypeKey) Valid() bool {
+	switch e {
+	case GetProjectTypeByKeyParamsProjectTypeKeyBusiness:
+		return true
+	case GetProjectTypeByKeyParamsProjectTypeKeyProductDiscovery:
+		return true
+	case GetProjectTypeByKeyParamsProjectTypeKeyServiceDesk:
+		return true
+	case GetProjectTypeByKeyParamsProjectTypeKeySoftware:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetAccessibleProjectTypeByKeyParamsProjectTypeKey.
+const (
+	GetAccessibleProjectTypeByKeyParamsProjectTypeKeyBusiness         GetAccessibleProjectTypeByKeyParamsProjectTypeKey = "business"
+	GetAccessibleProjectTypeByKeyParamsProjectTypeKeyProductDiscovery GetAccessibleProjectTypeByKeyParamsProjectTypeKey = "product_discovery"
+	GetAccessibleProjectTypeByKeyParamsProjectTypeKeyServiceDesk      GetAccessibleProjectTypeByKeyParamsProjectTypeKey = "service_desk"
+	GetAccessibleProjectTypeByKeyParamsProjectTypeKeySoftware         GetAccessibleProjectTypeByKeyParamsProjectTypeKey = "software"
+)
+
+// Valid indicates whether the value is a known member of the GetAccessibleProjectTypeByKeyParamsProjectTypeKey enum.
+func (e GetAccessibleProjectTypeByKeyParamsProjectTypeKey) Valid() bool {
+	switch e {
+	case GetAccessibleProjectTypeByKeyParamsProjectTypeKeyBusiness:
+		return true
+	case GetAccessibleProjectTypeByKeyParamsProjectTypeKeyProductDiscovery:
+		return true
+	case GetAccessibleProjectTypeByKeyParamsProjectTypeKeyServiceDesk:
+		return true
+	case GetAccessibleProjectTypeByKeyParamsProjectTypeKeySoftware:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for GetProjectComponentsPaginatedParamsOrderBy.
 const (
 	GetProjectComponentsPaginatedParamsOrderByDescription      GetProjectComponentsPaginatedParamsOrderBy = "description"
@@ -5710,6 +5782,267 @@ func (e GetScreenSchemesParamsOrderBy) Valid() bool {
 	case GetScreenSchemesParamsOrderByPlusId:
 		return true
 	case GetScreenSchemesParamsOrderByPlusName:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetAvatarsParamsType.
+const (
+	GetAvatarsParamsTypeIssuetype GetAvatarsParamsType = "issuetype"
+	GetAvatarsParamsTypePriority  GetAvatarsParamsType = "priority"
+	GetAvatarsParamsTypeProject   GetAvatarsParamsType = "project"
+)
+
+// Valid indicates whether the value is a known member of the GetAvatarsParamsType enum.
+func (e GetAvatarsParamsType) Valid() bool {
+	switch e {
+	case GetAvatarsParamsTypeIssuetype:
+		return true
+	case GetAvatarsParamsTypePriority:
+		return true
+	case GetAvatarsParamsTypeProject:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for StoreAvatarParamsType.
+const (
+	StoreAvatarParamsTypeIssuetype StoreAvatarParamsType = "issuetype"
+	StoreAvatarParamsTypePriority  StoreAvatarParamsType = "priority"
+	StoreAvatarParamsTypeProject   StoreAvatarParamsType = "project"
+)
+
+// Valid indicates whether the value is a known member of the StoreAvatarParamsType enum.
+func (e StoreAvatarParamsType) Valid() bool {
+	switch e {
+	case StoreAvatarParamsTypeIssuetype:
+		return true
+	case StoreAvatarParamsTypePriority:
+		return true
+	case StoreAvatarParamsTypeProject:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DeleteAvatarParamsType.
+const (
+	DeleteAvatarParamsTypeIssuetype DeleteAvatarParamsType = "issuetype"
+	DeleteAvatarParamsTypePriority  DeleteAvatarParamsType = "priority"
+	DeleteAvatarParamsTypeProject   DeleteAvatarParamsType = "project"
+)
+
+// Valid indicates whether the value is a known member of the DeleteAvatarParamsType enum.
+func (e DeleteAvatarParamsType) Valid() bool {
+	switch e {
+	case DeleteAvatarParamsTypeIssuetype:
+		return true
+	case DeleteAvatarParamsTypePriority:
+		return true
+	case DeleteAvatarParamsTypeProject:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetAvatarImageByTypeParamsSize.
+const (
+	GetAvatarImageByTypeParamsSizeLarge  GetAvatarImageByTypeParamsSize = "large"
+	GetAvatarImageByTypeParamsSizeMedium GetAvatarImageByTypeParamsSize = "medium"
+	GetAvatarImageByTypeParamsSizeSmall  GetAvatarImageByTypeParamsSize = "small"
+	GetAvatarImageByTypeParamsSizeXlarge GetAvatarImageByTypeParamsSize = "xlarge"
+	GetAvatarImageByTypeParamsSizeXsmall GetAvatarImageByTypeParamsSize = "xsmall"
+)
+
+// Valid indicates whether the value is a known member of the GetAvatarImageByTypeParamsSize enum.
+func (e GetAvatarImageByTypeParamsSize) Valid() bool {
+	switch e {
+	case GetAvatarImageByTypeParamsSizeLarge:
+		return true
+	case GetAvatarImageByTypeParamsSizeMedium:
+		return true
+	case GetAvatarImageByTypeParamsSizeSmall:
+		return true
+	case GetAvatarImageByTypeParamsSizeXlarge:
+		return true
+	case GetAvatarImageByTypeParamsSizeXsmall:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetAvatarImageByTypeParamsFormat.
+const (
+	GetAvatarImageByTypeParamsFormatPng GetAvatarImageByTypeParamsFormat = "png"
+	GetAvatarImageByTypeParamsFormatSvg GetAvatarImageByTypeParamsFormat = "svg"
+)
+
+// Valid indicates whether the value is a known member of the GetAvatarImageByTypeParamsFormat enum.
+func (e GetAvatarImageByTypeParamsFormat) Valid() bool {
+	switch e {
+	case GetAvatarImageByTypeParamsFormatPng:
+		return true
+	case GetAvatarImageByTypeParamsFormatSvg:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetAvatarImageByTypeParamsType.
+const (
+	GetAvatarImageByTypeParamsTypeIssuetype GetAvatarImageByTypeParamsType = "issuetype"
+	GetAvatarImageByTypeParamsTypePriority  GetAvatarImageByTypeParamsType = "priority"
+	GetAvatarImageByTypeParamsTypeProject   GetAvatarImageByTypeParamsType = "project"
+)
+
+// Valid indicates whether the value is a known member of the GetAvatarImageByTypeParamsType enum.
+func (e GetAvatarImageByTypeParamsType) Valid() bool {
+	switch e {
+	case GetAvatarImageByTypeParamsTypeIssuetype:
+		return true
+	case GetAvatarImageByTypeParamsTypePriority:
+		return true
+	case GetAvatarImageByTypeParamsTypeProject:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetAvatarImageByIDParamsSize.
+const (
+	GetAvatarImageByIDParamsSizeLarge  GetAvatarImageByIDParamsSize = "large"
+	GetAvatarImageByIDParamsSizeMedium GetAvatarImageByIDParamsSize = "medium"
+	GetAvatarImageByIDParamsSizeSmall  GetAvatarImageByIDParamsSize = "small"
+	GetAvatarImageByIDParamsSizeXlarge GetAvatarImageByIDParamsSize = "xlarge"
+	GetAvatarImageByIDParamsSizeXsmall GetAvatarImageByIDParamsSize = "xsmall"
+)
+
+// Valid indicates whether the value is a known member of the GetAvatarImageByIDParamsSize enum.
+func (e GetAvatarImageByIDParamsSize) Valid() bool {
+	switch e {
+	case GetAvatarImageByIDParamsSizeLarge:
+		return true
+	case GetAvatarImageByIDParamsSizeMedium:
+		return true
+	case GetAvatarImageByIDParamsSizeSmall:
+		return true
+	case GetAvatarImageByIDParamsSizeXlarge:
+		return true
+	case GetAvatarImageByIDParamsSizeXsmall:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetAvatarImageByIDParamsFormat.
+const (
+	GetAvatarImageByIDParamsFormatPng GetAvatarImageByIDParamsFormat = "png"
+	GetAvatarImageByIDParamsFormatSvg GetAvatarImageByIDParamsFormat = "svg"
+)
+
+// Valid indicates whether the value is a known member of the GetAvatarImageByIDParamsFormat enum.
+func (e GetAvatarImageByIDParamsFormat) Valid() bool {
+	switch e {
+	case GetAvatarImageByIDParamsFormatPng:
+		return true
+	case GetAvatarImageByIDParamsFormatSvg:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetAvatarImageByIDParamsType.
+const (
+	GetAvatarImageByIDParamsTypeIssuetype GetAvatarImageByIDParamsType = "issuetype"
+	GetAvatarImageByIDParamsTypePriority  GetAvatarImageByIDParamsType = "priority"
+	GetAvatarImageByIDParamsTypeProject   GetAvatarImageByIDParamsType = "project"
+)
+
+// Valid indicates whether the value is a known member of the GetAvatarImageByIDParamsType enum.
+func (e GetAvatarImageByIDParamsType) Valid() bool {
+	switch e {
+	case GetAvatarImageByIDParamsTypeIssuetype:
+		return true
+	case GetAvatarImageByIDParamsTypePriority:
+		return true
+	case GetAvatarImageByIDParamsTypeProject:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetAvatarImageByOwnerParamsSize.
+const (
+	GetAvatarImageByOwnerParamsSizeLarge  GetAvatarImageByOwnerParamsSize = "large"
+	GetAvatarImageByOwnerParamsSizeMedium GetAvatarImageByOwnerParamsSize = "medium"
+	GetAvatarImageByOwnerParamsSizeSmall  GetAvatarImageByOwnerParamsSize = "small"
+	GetAvatarImageByOwnerParamsSizeXlarge GetAvatarImageByOwnerParamsSize = "xlarge"
+	GetAvatarImageByOwnerParamsSizeXsmall GetAvatarImageByOwnerParamsSize = "xsmall"
+)
+
+// Valid indicates whether the value is a known member of the GetAvatarImageByOwnerParamsSize enum.
+func (e GetAvatarImageByOwnerParamsSize) Valid() bool {
+	switch e {
+	case GetAvatarImageByOwnerParamsSizeLarge:
+		return true
+	case GetAvatarImageByOwnerParamsSizeMedium:
+		return true
+	case GetAvatarImageByOwnerParamsSizeSmall:
+		return true
+	case GetAvatarImageByOwnerParamsSizeXlarge:
+		return true
+	case GetAvatarImageByOwnerParamsSizeXsmall:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetAvatarImageByOwnerParamsFormat.
+const (
+	GetAvatarImageByOwnerParamsFormatPng GetAvatarImageByOwnerParamsFormat = "png"
+	GetAvatarImageByOwnerParamsFormatSvg GetAvatarImageByOwnerParamsFormat = "svg"
+)
+
+// Valid indicates whether the value is a known member of the GetAvatarImageByOwnerParamsFormat enum.
+func (e GetAvatarImageByOwnerParamsFormat) Valid() bool {
+	switch e {
+	case GetAvatarImageByOwnerParamsFormatPng:
+		return true
+	case GetAvatarImageByOwnerParamsFormatSvg:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetAvatarImageByOwnerParamsType.
+const (
+	GetAvatarImageByOwnerParamsTypeIssuetype GetAvatarImageByOwnerParamsType = "issuetype"
+	GetAvatarImageByOwnerParamsTypePriority  GetAvatarImageByOwnerParamsType = "priority"
+	GetAvatarImageByOwnerParamsTypeProject   GetAvatarImageByOwnerParamsType = "project"
+)
+
+// Valid indicates whether the value is a known member of the GetAvatarImageByOwnerParamsType enum.
+func (e GetAvatarImageByOwnerParamsType) Valid() bool {
+	switch e {
+	case GetAvatarImageByOwnerParamsTypeIssuetype:
+		return true
+	case GetAvatarImageByOwnerParamsTypePriority:
+		return true
+	case GetAvatarImageByOwnerParamsTypeProject:
 		return true
 	default:
 		return false
@@ -6814,12 +7147,30 @@ type AvailableWorkflowTriggers struct {
 	RuleKey        string                          `json:"ruleKey"`
 }
 
+// Avatar defines model for Avatar.
+type Avatar struct {
+	FileName             *string            `json:"fileName,omitempty"`
+	Id                   string             `json:"id"`
+	IsDeletable          *bool              `json:"isDeletable,omitempty"`
+	IsSelected           *bool              `json:"isSelected,omitempty"`
+	IsSystemAvatar       *bool              `json:"isSystemAvatar,omitempty"`
+	Owner                *string            `json:"owner,omitempty"`
+	Urls                 *map[string]string `json:"urls,omitempty"`
+	AdditionalProperties map[string]any     `json:"-"`
+}
+
 // AvatarUrlsBean defines model for AvatarUrlsBean.
 type AvatarUrlsBean struct {
 	N16x16 *string `json:"16x16,omitempty"`
 	N24x24 *string `json:"24x24,omitempty"`
 	N32x32 *string `json:"32x32,omitempty"`
 	N48x48 *string `json:"48x48,omitempty"`
+}
+
+// Avatars defines model for Avatars.
+type Avatars struct {
+	Custom *[]Avatar `json:"custom,omitempty"`
+	System *[]Avatar `json:"system,omitempty"`
 }
 
 // BacklogEstimates defines model for BacklogEstimates.
@@ -11149,6 +11500,12 @@ type ProjectAndIssueTypePair struct {
 	ProjectId   string `json:"projectId"`
 }
 
+// ProjectAvatars defines model for ProjectAvatars.
+type ProjectAvatars struct {
+	Custom *[]Avatar `json:"custom,omitempty"`
+	System *[]Avatar `json:"system,omitempty"`
+}
+
 // ProjectBoard defines model for ProjectBoard.
 type ProjectBoard struct {
 	Id int64 `json:"id"`
@@ -11441,6 +11798,15 @@ type ProjectRoleGroup struct {
 // ProjectRoleUser defines model for ProjectRoleUser.
 type ProjectRoleUser struct {
 	AccountId *string `json:"accountId,omitempty"`
+}
+
+// ProjectType defines model for ProjectType.
+type ProjectType struct {
+	Color              *string `json:"color,omitempty"`
+	DescriptionI18nKey *string `json:"descriptionI18nKey,omitempty"`
+	FormattedKey       *string `json:"formattedKey,omitempty"`
+	Icon               *string `json:"icon,omitempty"`
+	Key                *string `json:"key,omitempty"`
 }
 
 // ProjectUsage defines model for ProjectUsage.
@@ -12768,6 +13134,9 @@ type StatusesPerWorkflow struct {
 	WorkflowId      *string   `json:"workflowId,omitempty"`
 }
 
+// StreamingResponseBody defines model for StreamingResponseBody.
+type StreamingResponseBody = map[string]any
+
 // StringList defines model for StringList.
 type StringList = map[string]any
 
@@ -12793,6 +13162,11 @@ type SuggestedIssue struct {
 	KeyHtml     *string `json:"keyHtml,omitempty"`
 	Summary     *string `json:"summary,omitempty"`
 	SummaryText *string `json:"summaryText,omitempty"`
+}
+
+// SystemAvatars defines model for SystemAvatars.
+type SystemAvatars struct {
+	System *[]Avatar `json:"system,omitempty"`
 }
 
 // TaskProgressBeanJsonNode defines model for TaskProgressBeanJsonNode.
@@ -14342,6 +14716,9 @@ type GetAuditRecordsParams struct {
 	Category *string `form:"category,omitempty" json:"category,omitempty"`
 }
 
+// GetAllSystemAvatarsParamsType defines parameters for GetAllSystemAvatars.
+type GetAllSystemAvatarsParamsType string
+
 // GetBulkEditableFieldsParams defines parameters for GetBulkEditableFields.
 type GetBulkEditableFieldsParams struct {
 	IssueIdsOrKeys string  `form:"issueIdsOrKeys" json:"issueIdsOrKeys"`
@@ -14960,6 +15337,13 @@ type DeleteIssueTypeParams struct {
 	AlternativeIssueTypeId *string `form:"alternativeIssueTypeId,omitempty" json:"alternativeIssueTypeId,omitempty"`
 }
 
+// CreateIssueTypeAvatarParams defines parameters for CreateIssueTypeAvatar.
+type CreateIssueTypeAvatarParams struct {
+	X    *int32 `form:"x,omitempty" json:"x,omitempty"`
+	Y    *int32 `form:"y,omitempty" json:"y,omitempty"`
+	Size int32  `form:"size" json:"size"`
+}
+
 // SetIssueTypePropertyJSONBody defines body for SetIssueTypeProperty for application/json ContentType.
 type SetIssueTypePropertyJSONBody = any
 
@@ -15194,6 +15578,12 @@ type GetProjectsByPrioritySchemeParams struct {
 	Query      *string  `form:"query,omitempty" json:"query,omitempty"`
 }
 
+// GetRecentParams defines parameters for GetRecent.
+type GetRecentParams struct {
+	Expand     *string       `form:"expand,omitempty" json:"expand,omitempty"`
+	Properties *[]StringList `form:"properties,omitempty" json:"properties,omitempty"`
+}
+
 // SearchProjectsParams defines parameters for SearchProjects.
 type SearchProjectsParams struct {
 	StartAt       *int64                        `form:"startAt,omitempty" json:"startAt,omitempty"`
@@ -15221,6 +15611,12 @@ type SearchProjectsParamsAction string
 // SearchProjectsParamsStatus defines parameters for SearchProjects.
 type SearchProjectsParamsStatus string
 
+// GetProjectTypeByKeyParamsProjectTypeKey defines parameters for GetProjectTypeByKey.
+type GetProjectTypeByKeyParamsProjectTypeKey string
+
+// GetAccessibleProjectTypeByKeyParamsProjectTypeKey defines parameters for GetAccessibleProjectTypeByKey.
+type GetAccessibleProjectTypeByKeyParamsProjectTypeKey string
+
 // DeleteProjectParams defines parameters for DeleteProject.
 type DeleteProjectParams struct {
 	EnableUndo *bool `form:"enableUndo,omitempty" json:"enableUndo,omitempty"`
@@ -15235,6 +15631,13 @@ type GetProjectParams struct {
 // UpdateProjectParams defines parameters for UpdateProject.
 type UpdateProjectParams struct {
 	Expand *string `form:"expand,omitempty" json:"expand,omitempty"`
+}
+
+// CreateProjectAvatarParams defines parameters for CreateProjectAvatar.
+type CreateProjectAvatarParams struct {
+	X    *int32 `form:"x,omitempty" json:"x,omitempty"`
+	Y    *int32 `form:"y,omitempty" json:"y,omitempty"`
+	Size *int32 `form:"size,omitempty" json:"size,omitempty"`
 }
 
 // GetProjectComponentsPaginatedParams defines parameters for GetProjectComponentsPaginated.
@@ -15322,6 +15725,21 @@ type GetProjectFieldsParams struct {
 	ProjectId  []int64   `form:"projectId" json:"projectId"`
 	WorkTypeId []int64   `form:"workTypeId" json:"workTypeId"`
 	FieldId    *[]string `form:"fieldId,omitempty" json:"fieldId,omitempty"`
+}
+
+// ValidateProjectKeyParams defines parameters for ValidateProjectKey.
+type ValidateProjectKeyParams struct {
+	Key *string `form:"key,omitempty" json:"key,omitempty"`
+}
+
+// GetValidProjectKeyParams defines parameters for GetValidProjectKey.
+type GetValidProjectKeyParams struct {
+	Key *string `form:"key,omitempty" json:"key,omitempty"`
+}
+
+// GetValidProjectNameParams defines parameters for GetValidProjectName.
+type GetValidProjectNameParams struct {
+	Name string `form:"name" json:"name"`
 }
 
 // SearchResolutionsParams defines parameters for SearchResolutions.
@@ -15451,6 +15869,67 @@ type GetWorkflowUsagesForStatusParams struct {
 	NextPageToken *string `form:"nextPageToken,omitempty" json:"nextPageToken,omitempty"`
 	MaxResults    *int32  `form:"maxResults,omitempty" json:"maxResults,omitempty"`
 }
+
+// GetAvatarsParamsType defines parameters for GetAvatars.
+type GetAvatarsParamsType string
+
+// StoreAvatarParams defines parameters for StoreAvatar.
+type StoreAvatarParams struct {
+	X    *int32 `form:"x,omitempty" json:"x,omitempty"`
+	Y    *int32 `form:"y,omitempty" json:"y,omitempty"`
+	Size int32  `form:"size" json:"size"`
+}
+
+// StoreAvatarParamsType defines parameters for StoreAvatar.
+type StoreAvatarParamsType string
+
+// DeleteAvatarParamsType defines parameters for DeleteAvatar.
+type DeleteAvatarParamsType string
+
+// GetAvatarImageByTypeParams defines parameters for GetAvatarImageByType.
+type GetAvatarImageByTypeParams struct {
+	Size   *GetAvatarImageByTypeParamsSize   `form:"size,omitempty" json:"size,omitempty"`
+	Format *GetAvatarImageByTypeParamsFormat `form:"format,omitempty" json:"format,omitempty"`
+}
+
+// GetAvatarImageByTypeParamsSize defines parameters for GetAvatarImageByType.
+type GetAvatarImageByTypeParamsSize string
+
+// GetAvatarImageByTypeParamsFormat defines parameters for GetAvatarImageByType.
+type GetAvatarImageByTypeParamsFormat string
+
+// GetAvatarImageByTypeParamsType defines parameters for GetAvatarImageByType.
+type GetAvatarImageByTypeParamsType string
+
+// GetAvatarImageByIDParams defines parameters for GetAvatarImageByID.
+type GetAvatarImageByIDParams struct {
+	Size   *GetAvatarImageByIDParamsSize   `form:"size,omitempty" json:"size,omitempty"`
+	Format *GetAvatarImageByIDParamsFormat `form:"format,omitempty" json:"format,omitempty"`
+}
+
+// GetAvatarImageByIDParamsSize defines parameters for GetAvatarImageByID.
+type GetAvatarImageByIDParamsSize string
+
+// GetAvatarImageByIDParamsFormat defines parameters for GetAvatarImageByID.
+type GetAvatarImageByIDParamsFormat string
+
+// GetAvatarImageByIDParamsType defines parameters for GetAvatarImageByID.
+type GetAvatarImageByIDParamsType string
+
+// GetAvatarImageByOwnerParams defines parameters for GetAvatarImageByOwner.
+type GetAvatarImageByOwnerParams struct {
+	Size   *GetAvatarImageByOwnerParamsSize   `form:"size,omitempty" json:"size,omitempty"`
+	Format *GetAvatarImageByOwnerParamsFormat `form:"format,omitempty" json:"format,omitempty"`
+}
+
+// GetAvatarImageByOwnerParamsSize defines parameters for GetAvatarImageByOwner.
+type GetAvatarImageByOwnerParamsSize string
+
+// GetAvatarImageByOwnerParamsFormat defines parameters for GetAvatarImageByOwner.
+type GetAvatarImageByOwnerParamsFormat string
+
+// GetAvatarImageByOwnerParamsType defines parameters for GetAvatarImageByOwner.
+type GetAvatarImageByOwnerParamsType string
 
 // GetUserParams defines parameters for GetUser.
 type GetUserParams struct {
@@ -16092,6 +16571,12 @@ type DeleteEntityParamsEntityType string
 
 // SetAutoWatchJSONBody defines body for SetAutoWatch for application/json ContentType.
 type SetAutoWatchJSONBody = bool
+
+// SetOwnAvatarJSONBody defines body for SetOwnAvatar for application/json ContentType.
+type SetOwnAvatarJSONBody struct {
+	// Id The number of one of the fixed drawings, 1 to 13.
+	Id string `json:"id"`
+}
 
 // SetEmailNotificationsJSONBody defines body for SetEmailNotifications for application/json ContentType.
 type SetEmailNotificationsJSONBody = bool
@@ -16789,6 +17274,9 @@ type CreateProjectJSONRequestBody = CreateProjectDetails
 // UpdateProjectJSONRequestBody defines body for UpdateProject for application/json ContentType.
 type UpdateProjectJSONRequestBody = UpdateProjectDetails
 
+// UpdateProjectAvatarJSONRequestBody defines body for UpdateProjectAvatar for application/json ContentType.
+type UpdateProjectAvatarJSONRequestBody = Avatar
+
 // SetProjectPropertyJSONRequestBody defines body for SetProjectProperty for application/json ContentType.
 type SetProjectPropertyJSONRequestBody = SetProjectPropertyJSONBody
 
@@ -16800,6 +17288,12 @@ type SetActorsJSONRequestBody = ProjectRoleActorsUpdateBean
 
 // AssignPermissionSchemeJSONRequestBody defines body for AssignPermissionScheme for application/json ContentType.
 type AssignPermissionSchemeJSONRequestBody = IdBean
+
+// CreateProjectCategoryJSONRequestBody defines body for CreateProjectCategory for application/json ContentType.
+type CreateProjectCategoryJSONRequestBody = ProjectCategory
+
+// UpdateProjectCategoryJSONRequestBody defines body for UpdateProjectCategory for application/json ContentType.
+type UpdateProjectCategoryJSONRequestBody = ProjectCategory
 
 // CreateResolutionJSONRequestBody defines body for CreateResolution for application/json ContentType.
 type CreateResolutionJSONRequestBody = CreateResolutionDetails
@@ -16959,6 +17453,9 @@ type StoreDevelopmentInformationJSONRequestBody StoreDevelopmentInformationJSONB
 
 // SetAutoWatchJSONRequestBody defines body for SetAutoWatch for application/json ContentType.
 type SetAutoWatchJSONRequestBody = SetAutoWatchJSONBody
+
+// SetOwnAvatarJSONRequestBody defines body for SetOwnAvatar for application/json ContentType.
+type SetOwnAvatarJSONRequestBody SetOwnAvatarJSONBody
 
 // UpdateBoardJSONRequestBody defines body for UpdateBoard for application/json ContentType.
 type UpdateBoardJSONRequestBody = ProjectBoardChange
@@ -17521,6 +18018,162 @@ func (a Attachment) MarshalJSON() ([]byte, error) {
 		object["thumbnail"], err = runtime.JSONMarshal(a.Thumbnail)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'thumbnail': %w", err)
+		}
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = runtime.JSONMarshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return runtime.JSONMarshal(object)
+}
+
+// Getter for additional properties for Avatar. Returns the specified
+// element and whether it was found
+func (a Avatar) Get(fieldName string) (value any, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for Avatar
+func (a *Avatar) Set(fieldName string, value any) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]any)
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for Avatar to handle AdditionalProperties
+func (a *Avatar) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := runtime.JSONUnmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["fileName"]; found {
+		err = runtime.JSONUnmarshal(raw, &a.FileName)
+		if err != nil {
+			return fmt.Errorf("error reading 'fileName': %w", err)
+		}
+		delete(object, "fileName")
+	}
+
+	if raw, found := object["id"]; found {
+		err = runtime.JSONUnmarshal(raw, &a.Id)
+		if err != nil {
+			return fmt.Errorf("error reading 'id': %w", err)
+		}
+		delete(object, "id")
+	}
+
+	if raw, found := object["isDeletable"]; found {
+		err = runtime.JSONUnmarshal(raw, &a.IsDeletable)
+		if err != nil {
+			return fmt.Errorf("error reading 'isDeletable': %w", err)
+		}
+		delete(object, "isDeletable")
+	}
+
+	if raw, found := object["isSelected"]; found {
+		err = runtime.JSONUnmarshal(raw, &a.IsSelected)
+		if err != nil {
+			return fmt.Errorf("error reading 'isSelected': %w", err)
+		}
+		delete(object, "isSelected")
+	}
+
+	if raw, found := object["isSystemAvatar"]; found {
+		err = runtime.JSONUnmarshal(raw, &a.IsSystemAvatar)
+		if err != nil {
+			return fmt.Errorf("error reading 'isSystemAvatar': %w", err)
+		}
+		delete(object, "isSystemAvatar")
+	}
+
+	if raw, found := object["owner"]; found {
+		err = runtime.JSONUnmarshal(raw, &a.Owner)
+		if err != nil {
+			return fmt.Errorf("error reading 'owner': %w", err)
+		}
+		delete(object, "owner")
+	}
+
+	if raw, found := object["urls"]; found {
+		err = runtime.JSONUnmarshal(raw, &a.Urls)
+		if err != nil {
+			return fmt.Errorf("error reading 'urls': %w", err)
+		}
+		delete(object, "urls")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]any)
+		for fieldName, fieldBuf := range object {
+			var fieldVal any
+			err := runtime.JSONUnmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for Avatar to handle AdditionalProperties
+func (a Avatar) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	if a.FileName != nil {
+		object["fileName"], err = runtime.JSONMarshal(a.FileName)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'fileName': %w", err)
+		}
+	}
+
+	object["id"], err = runtime.JSONMarshal(a.Id)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'id': %w", err)
+	}
+
+	if a.IsDeletable != nil {
+		object["isDeletable"], err = runtime.JSONMarshal(a.IsDeletable)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'isDeletable': %w", err)
+		}
+	}
+
+	if a.IsSelected != nil {
+		object["isSelected"], err = runtime.JSONMarshal(a.IsSelected)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'isSelected': %w", err)
+		}
+	}
+
+	if a.IsSystemAvatar != nil {
+		object["isSystemAvatar"], err = runtime.JSONMarshal(a.IsSystemAvatar)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'isSystemAvatar': %w", err)
+		}
+	}
+
+	if a.Owner != nil {
+		object["owner"], err = runtime.JSONMarshal(a.Owner)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'owner': %w", err)
+		}
+	}
+
+	if a.Urls != nil {
+		object["urls"], err = runtime.JSONMarshal(a.Urls)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'urls': %w", err)
 		}
 	}
 

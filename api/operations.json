@@ -531,6 +531,33 @@
       "registerDynamicWebhooks",
       "getFailedWebhooks",
       "refreshWebhooks"
+    ],
+    "A16": [
+      "getAllSystemAvatars",
+      "createIssueTypeAvatar",
+      "getRecent",
+      "getAllProjectTypes",
+      "getAllAccessibleProjectTypes",
+      "getProjectTypeByKey",
+      "getAccessibleProjectTypeByKey",
+      "updateProjectAvatar",
+      "deleteProjectAvatar",
+      "createProjectAvatar",
+      "getAllProjectAvatars",
+      "getAllProjectCategories",
+      "createProjectCategory",
+      "removeProjectCategory",
+      "getProjectCategoryById",
+      "updateProjectCategory",
+      "validateProjectKey",
+      "getValidProjectKey",
+      "getValidProjectName",
+      "getAvatars",
+      "storeAvatar",
+      "deleteAvatar",
+      "getAvatarImageByType",
+      "getAvatarImageByID",
+      "getAvatarImageByOwner"
     ]
   },
   "software": {

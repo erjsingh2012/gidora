@@ -2,6 +2,7 @@ import type { components } from '../src/api/schema'
 import { canWatch, orderPriorities, prioritiesOf, priorityScheme, serverDefault, visiblePriorities, type MockIssue, type MockPriority, type MockPriorityScheme, type State } from './data.ts'
 import { ApiError, notFound } from './errors.ts'
 import type { Handlers } from './handlers.ts'
+import { firstUpload, mayShow } from './projectDetails.ts'
 
 type S = components['schemas']
 type RecordChange = (state: State, issue: MockIssue, before: MockIssue) => void
@@ -45,7 +46,9 @@ function priorityTexts(body: Record<string, unknown>, create: boolean) {
   } else if (create) errors.statusColor = 'Use a colour of 3 or 6 hex digits after #.'
   let avatarId: number | undefined
   if (body.avatarId != null) {
-    if (!Number.isInteger(body.avatarId) || (body.avatarId as number) < 1 || (body.avatarId as number) > icons) errors.avatarId = 'Choose one of the icons.'
+    // A picture uploaded for the priority is checked by updatePriority, which knows which one it is.
+    const id = body.avatarId as number
+    if (!Number.isInteger(id) || id < 1 || (id > icons && (create || id < firstUpload))) errors.avatarId = 'Choose one of the icons.'
     else avatarId = body.avatarId as number
   }
   if (Object.keys(errors).length) throw new ApiError(400, '', errors)
@@ -136,9 +139,10 @@ export function priorityHandlers(admin: (state: State) => void, page: Page, reco
     updatePriority: ({ state, params, body }) => {
       admin(state)
       const found = find(state, params.id)
-      const input = priorityTexts(body as Record<string, unknown>, false)
+      const { statusColor, avatarId, ...input } = priorityTexts(body as Record<string, unknown>, false)
+      if (avatarId !== undefined && !mayShow(state, 'priority', found.id, avatarId)) throw bad('avatarId', 'Choose one of the icons, or a picture uploaded for this priority.')
       unique(state.priorities, input.name, 409, found.id)
-      Object.assign(found, input)
+      Object.assign(found, input, statusColor !== undefined && { colour: statusColor }, avatarId !== undefined && { icon: avatarId })
       return undefined
     },
     deletePriority: ({ state, view, params, query }) => {

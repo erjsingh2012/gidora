@@ -18,6 +18,7 @@ const (
 var unindexed = map[string]string{
 	"attachments(author_account_id)":              accounts,
 	"automation_rules(actor)":                     accounts,
+	"avatars(created_by)":                         accounts,
 	"bulk_jobs(owner)":                            accounts,
 	"bulk_recipients(change_id)":                  brief,
 	"bulk_recipients(issue_id)":                   brief,

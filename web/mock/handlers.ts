@@ -16,7 +16,7 @@ import { createHash, randomUUID } from 'node:crypto'
 import type { components } from '../src/api/schema'
 import { isBlank } from '../src/richtext/doc.ts'
 import type { OperationId, Reply, RequestBody } from './contract.ts'
-import type { Doc, Flow, MockBoard, MockComment, MockFile, MockIssue, State } from './data.ts'
+import type { Doc, Flow, MockBoard, MockComment, MockFile, MockIssue, MockProject, State } from './data.ts'
 import { levelInfo, securityHandlers } from './security.ts'
 import { securityOf, seesComment, seesIssue, isFound, canWatch, roleOf, rolesOf, visibleUsers, visibleVoters, watcherIds, categoryOf, groupsOf, inGroup, projectGroups, typesOf, typeScheme, visibleTypes, prioritiesOf, defaultPriorityOf, visiblePriorities, statusCategories } from './data.ts'
 import { ApiError, notFound } from './errors.ts'
@@ -46,6 +46,7 @@ import { workflowSchemeHandlers } from './workflowSchemes.ts'
 import { workflowHandlers, flowOf, offered, unavailable, columns } from './workflows.ts'
 import { issueTypeHandlers } from './issueTypes.ts'
 import { priorityHandlers } from './priorities.ts'
+import { chooseCategory, mayShow, projectDetailHandlers, seen } from './projectDetails.ts'
 import { forgetProjectProperties, forgetProperties, propertyHandlers } from './properties.ts'
 import { presentResolution, resolutionHandlers, resolutionOf, settle } from './resolutions.ts'
 import { forgetProject, keyTaken, purge, trash, trashHandlers } from './trash.ts'
@@ -68,7 +69,7 @@ export interface Context<Id extends OperationId> {
   files?: Omit<MockFile, 'id' | 'author' | 'created'>[]
 }
 type MoveOperation = 'moveIssuesToBacklog' | 'rankIssues' | 'moveIssuesToBacklogForBoard' | 'moveIssuesToBoard' | 'moveIssuesToSprintAndRank'
-export type Handlers = { [Id in OperationId]: (c: Context<Id>) => Reply<Id> | (Id extends MoveOperation | 'getAnnouncement' | 'createOrUpdateRemoteIssueLink' | 'getNews' | 'startOidc' | 'finishOidc' | 'finishOidcAt' | 'finishSignOut' | 'getAttachmentContent' | 'getAttachmentThumbnail' ? Response : Id extends 'signOut' ? undefined | Response : never) }
+export type Handlers = { [Id in OperationId]: (c: Context<Id>) => Reply<Id> | (Id extends MoveOperation | 'getAnnouncement' | 'createOrUpdateRemoteIssueLink' | 'getNews' | 'startOidc' | 'finishOidc' | 'finishOidcAt' | 'finishSignOut' | 'getAttachmentContent' | 'getAttachmentThumbnail' | 'getAvatarImageByType' | 'getAvatarImageByID' | 'getAvatarImageByOwner' ? Response : Id extends 'signOut' ? undefined | Response : never) }
 
 type Any = Pick<Context<OperationId>, 'state' | 'params' | 'query'>
 const newId = (state: State) => String(state.nextId++)
@@ -851,13 +852,18 @@ export const handlers: Handlers = {
     state.projectSchemes.set(id, state.defaultScheme)
     chooseNotifications(state, id, body.notificationScheme)
     state.projectPrioritySchemes.set(id, '1')
-    state.projects.push({ id, key: body.key, name: body.name.trim(), description: body.description ?? '', leadAccountId: lead.accountId })
+    const created: MockProject = { id, key: body.key, name: body.name.trim(), description: body.description ?? '', leadAccountId: lead.accountId }
+    chooseCategory(state, created, body.categoryId)
+    if (body.avatarId !== undefined && !mayShow(state, 'project', id, Number(body.avatarId))) throw new ApiError(400, '', { avatarId: 'Choose one of the drawings.' })
+    if (body.avatarId !== undefined) created.avatarId = Number(body.avatarId)
+    state.projects.push(created)
     state.boards.push({ id: Number(newId(state)), projectId: id, jql: '' })
     state.roleMembers.add(`${id}/1/${lead.accountId}`)
     return { id: Number(id), key: body.key, self: `${view.api}/project/${id}` }
   },
   getProject: (c) => {
     const p = projectOf(c)
+    seen(c.state, p.id)
     return { ...c.view.project(p), ...(p.archived && { properties: { canRestore: can(c.state, 'ADMINISTER_PROJECTS', p.id, c.state.me, undefined, true) } }) }
   },
   updateProject: (c) => {
@@ -874,6 +880,11 @@ export const handlers: Handlers = {
     if (c.body.name !== undefined) p.name = c.body.name
     if (c.body.description !== undefined) p.description = c.body.description
     if (c.body.leadAccountId) p.leadAccountId = userOf(c.state, c.body.leadAccountId).accountId
+    chooseCategory(c.state, p, (c.body as { categoryId?: unknown }).categoryId)
+    if (c.body.avatarId !== undefined) {
+      if (!mayShow(c.state, 'project', p.id, Number(c.body.avatarId))) throw new ApiError(400, '', { avatarId: 'Choose one of the drawings, or a picture uploaded to this project.' })
+      p.avatarId = Number(c.body.avatarId)
+    }
     setRole(c.state, p.id, p.leadAccountId, 1)
     return c.view.project(p)
   },
@@ -1179,6 +1190,7 @@ export const handlers: Handlers = {
   getIssueAllTypes: ({ state, view }) => visibleTypes(state).map((t) => view.issueType(t.id)),
   ...priorityHandlers(admin, page, record),
   ...issueTypeHandlers(admin, page, record),
+  ...projectDetailHandlers,
   ...resolutionHandlers(admin, page, record),
   ...componentHandlers(record),
   ...workHandlers(issueOf, limitOf, commentBody),

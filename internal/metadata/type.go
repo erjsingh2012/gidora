@@ -27,7 +27,7 @@ const (
 
 // ReadTypes returns the issue types that viewer may know.
 func ReadTypes(ctx context.Context, db Querier, viewer string) ([]Type, error) {
-	rows, err := db.Query(ctx, `SELECT id, name, description, icon, level FROM issue_types
+	rows, err := db.Query(ctx, `SELECT id, name, description, avatar_id, level FROM issue_types
 		WHERE id IN (SELECT visible_issue_types($1)) ORDER BY id`, viewer)
 	if err != nil {
 		return nil, err
@@ -41,7 +41,7 @@ func ReadTypes(ctx context.Context, db Querier, viewer string) ([]Type, error) {
 // ProjectTypes returns the types that projects offer, in the order people see
 // them. Without IDs it does so for every project that viewer sees.
 func ProjectTypes(ctx context.Context, db Querier, viewer string, projects ...int64) (map[int64][]Type, error) {
-	rows, err := db.Query(ctx, `SELECT p.id, t.id, t.name, t.description, t.icon, t.level, t.id IS NOT DISTINCT FROM s.default_type_id
+	rows, err := db.Query(ctx, `SELECT p.id, t.id, t.name, t.description, t.avatar_id, t.level, t.id IS NOT DISTINCT FROM s.default_type_id
 		FROM projects p JOIN issue_type_schemes s ON s.id = p.issue_type_scheme_id
 		JOIN issue_type_scheme_items i ON i.scheme_id = s.id JOIN issue_types t ON t.id = i.type_id
 		WHERE p.id IN (SELECT visible_projects($1)) AND (cardinality($2::bigint[]) = 0 OR p.id = ANY($2)) ORDER BY i.position, t.id`,
@@ -61,7 +61,7 @@ func ProjectTypes(ctx context.Context, db Querier, viewer string, projects ...in
 
 // NewProjectTypes returns the types that a new project offers.
 func NewProjectTypes(ctx context.Context, db Querier) ([]Type, error) {
-	rows, err := db.Query(ctx, `SELECT t.id, t.name, t.description, t.icon, t.level, t.id IS NOT DISTINCT FROM s.default_type_id
+	rows, err := db.Query(ctx, `SELECT t.id, t.name, t.description, t.avatar_id, t.level, t.id IS NOT DISTINCT FROM s.default_type_id
 		FROM issue_type_schemes s JOIN issue_type_scheme_items i ON i.scheme_id = s.id JOIN issue_types t ON t.id = i.type_id
 		WHERE s.id = 1 ORDER BY i.position, t.id`)
 	if err != nil {

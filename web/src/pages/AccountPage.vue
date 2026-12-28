@@ -8,6 +8,7 @@ import DeviceList from '../account/DeviceList.vue'
 import EmailSchedule from '../account/EmailSchedule.vue'
 import NotificationSettings from '../account/NotificationSettings.vue'
 import OidcLinks from '../account/OidcLinks.vue'
+import PersonalPicture from '../account/PersonalPicture.vue'
 import PersonalSwitch from '../account/PersonalSwitch.vue'
 import ProjectNotifications from '../account/ProjectNotifications.vue'
 import ApiTokens from '../account/ApiTokens.vue'
@@ -69,6 +70,7 @@ async function signOut() {
       <p class="text-muted"><bdi>{{ session.user.emailAddress }}</bdi></p>
       <p class="text-muted">{{ t('account.id') }} · <bdi>{{ session.user.accountId }}</bdi></p>
     </div>
+    <PersonalPicture v-if="session.user" />
     <PersonalSwitch path="/rest/gidora/1/auto-watch" :words="{ title: 'watch.auto', text: 'watch.explanation', on: 'watch.enable', off: 'watch.disable' }" />
     <NotificationSettings />
     <ProjectNotifications />

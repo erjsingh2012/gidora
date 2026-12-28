@@ -5,6 +5,7 @@ import { ApiError, notFound } from './errors.ts'
 import type { Handlers } from './handlers.ts'
 import { forgetProperties } from './properties.ts'
 import { levelOf } from './parents.ts'
+import { mayShow } from './projectDetails.ts'
 
 type S = components['schemas']
 type RecordChange = (state: State, issue: MockIssue, before: MockIssue) => void
@@ -13,7 +14,6 @@ type Operations = 'createIssueType' | 'getIssueTypesForProject' | 'getIssueType'
   | 'getAllIssueTypeSchemes' | 'createIssueTypeScheme' | 'updateIssueTypeScheme' | 'deleteIssueTypeScheme' | 'getIssueTypeSchemesMapping' | 'getIssueTypeSchemeForProjects'
   | 'assignIssueTypeSchemeToProject' | 'addIssueTypesToIssueTypeScheme' | 'reorderIssueTypesInIssueTypeScheme' | 'removeIssueTypeFromIssueTypeScheme' | 'getIssueTypeCatalogue'
 
-const icons = 13
 const usual = '1'
 const bad = (key: string, message: string, status = 400) => new ApiError(status, '', { [key]: message })
 
@@ -90,7 +90,7 @@ export function issueTypeHandlers(admin: (state: State) => void, page: Page, rec
       const found = find(state, params.id)
       const input = texts(body, [60, 255])
       const { avatarId } = body
-      if (avatarId !== undefined && (!Number.isInteger(avatarId) || avatarId < 1 || avatarId > icons)) throw bad('avatarId', 'Choose one of the icons.')
+      if (avatarId !== undefined && (!Number.isInteger(avatarId) || !mayShow(state, 'issuetype', found.id, avatarId))) throw bad('avatarId', 'Choose one of the icons, or a picture uploaded for this type.')
       unique(state.types, input.name, 409, found.id)
       Object.assign(found, input, avatarId && { icon: avatarId })
       return view.issueType(found.id)

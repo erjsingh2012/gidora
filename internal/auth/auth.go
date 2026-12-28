@@ -22,6 +22,7 @@ import (
 	"github.com/occupysaas/gidora/internal/audit"
 	"github.com/occupysaas/gidora/internal/httpapi"
 	"github.com/occupysaas/gidora/internal/mail"
+	"github.com/occupysaas/gidora/internal/pictures"
 )
 
 const (
@@ -53,9 +54,11 @@ type User struct {
 func (u User) API(origin string, viewer User) api.User {
 	accountType, zone := api.UserAccountType("atlassian"), "UTC"
 	self := origin + "/rest/api/3/user?accountId=" + url.QueryEscape(u.AccountID)
+	links := pictures.OwnerURLs(origin, "user", u.AccountID)
 	out := api.User{
 		Self: &self, AccountId: &u.AccountID, AccountType: &accountType,
 		DisplayName: &u.DisplayName, Active: &u.Active, TimeZone: &zone,
+		AvatarUrls: &api.AvatarUrlsBean{N16x16: new(links["16x16"]), N24x24: new(links["24x24"]), N32x32: new(links["32x32"]), N48x48: new(links["48x48"])},
 	}
 	if !viewer.Outside && (u.AccountID == viewer.AccountID || viewer.Administrator) {
 		out.EmailAddress = &u.Email
@@ -94,6 +97,24 @@ func (s *Service) Require(h func(http.ResponseWriter, *http.Request, User) error
 			return errSignIn
 		}
 		return h(w, r, user)
+	})
+}
+
+// Maybe passes the signed-in user to h, with signedIn false for a caller
+// without credentials. Credentials that don't work still answer 401.
+func (s *Service) Maybe(h func(w http.ResponseWriter, r *http.Request, u User, signedIn bool) error) http.HandlerFunc {
+	return httpapi.Handle(func(w http.ResponseWriter, r *http.Request) error {
+		user, ok, err := s.user(r)
+		if err != nil {
+			return err
+		}
+		if !ok && r.Header.Get("Authorization") != "" {
+			if !strings.Contains(r.Header.Get("Authorization"), " oat_") {
+				return s.wrongSecret(w, r, errSignIn)
+			}
+			return errSignIn
+		}
+		return h(w, r, user, ok)
 	})
 }
 

@@ -395,6 +395,7 @@
   "bulk.values": "Pilih nilai baru",
   "bulk.watch": "Pantau tiket",
   "bulk.what": "Apa yang ingin Anda lakukan?",
+  "category.nameWrong": "Masukkan nama sepanjang 1 hingga 255 karakter.",
   "chart.hideTable": "Sembunyikan tabel",
   "chart.showTable": "Tampilkan sebagai tabel",
   "columns.about": "Papan menampilkan kolom berikut. Status yang ditambahkan ke alur kerja di kemudian hari tidak akan memiliki kolom sampai Anda memilih kolom untuk status tersebut.",

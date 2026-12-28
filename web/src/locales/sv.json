@@ -395,6 +395,7 @@
   "bulk.values": "Välj de nya värdena",
   "bulk.watch": "Bevaka ärenden",
   "bulk.what": "Vad vill du göra?",
+  "category.nameWrong": "Ange ett namn med 1 till 255 tecken.",
   "chart.hideTable": "Dölj tabell",
   "chart.showTable": "Visa som tabell",
   "columns.about": "Tavlan visar de här kolumnerna. En status som läggs till i arbetsflödet senare har ingen kolumn förrän du väljer en.",

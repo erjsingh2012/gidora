@@ -395,6 +395,7 @@
   "bulk.values": "Vyberte nové hodnoty",
   "bulk.watch": "Sledovať tikety",
   "bulk.what": "Čo chcete urobiť?",
+  "category.nameWrong": "Zadajte názov s dĺžkou 1 až 255 znakov.",
   "chart.hideTable": "Skryť tabuľku",
   "chart.showTable": "Zobraziť ako tabuľku",
   "columns.about": "Tabuľa zobrazuje tieto stĺpce. Stav, ktorý sa do pracovného postupu pridá neskôr, nemá stĺpec, kým mu ho nevyberiete.",

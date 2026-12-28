@@ -395,6 +395,7 @@
   "bulk.values": "Izberite nove vrednosti",
   "bulk.watch": "Spremljaj zahtevke",
   "bulk.what": "Kaj želite narediti?",
+  "category.nameWrong": "Vnesite ime, dolgo od 1 do 255 znakov.",
   "chart.hideTable": "Skrij tabelo",
   "chart.showTable": "Prikaži kot tabelo",
   "columns.about": "Tabla prikazuje te stolpce. Status, ki ga pozneje dodate v potek dela, nima stolpca, dokler zanj ne izberete stolpca.",

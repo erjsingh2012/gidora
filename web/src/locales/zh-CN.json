@@ -395,6 +395,7 @@
   "bulk.values": "选择新值",
   "bulk.watch": "关注工作项",
   "bulk.what": "您想执行什么操作？",
+  "category.nameWrong": "请输入 1 到 255 个字符的名称。",
   "chart.hideTable": "隐藏表格",
   "chart.showTable": "以表格显示",
   "columns.about": "看板显示以下列。之后添加到工作流的状态不属于任何列，需要您为其选择一列。",

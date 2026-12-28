@@ -32,7 +32,13 @@ export interface MockProject {
   description: string
   leadAccountId: string
   archived?: MockArchive
+  /** A fixed drawing from 1, or an uploaded picture from 10000. Without one, 1. */
+  avatarId?: number
+  categoryId?: string
 }
+/** A picture uploaded to a project, issue type or priority, as it came. */
+export type MockAvatar = { id: number; kind: string; owner: string; type: string; data: Uint8Array }
+export type MockCategory = { id: string; name: string; description: string }
 /** Who archived something, and when. */
 export type MockArchive = { by: string; date: string }
 export interface MockFile {
@@ -503,6 +509,14 @@ export function seed() {
     roleMembers,
     /** Values that programs keep next to things, by kind and ID. */
     properties: new Map<string, Map<string, unknown>>(),
+    categories: [] as MockCategory[],
+    nextCategory: 10000,
+    avatars: [] as MockAvatar[],
+    nextAvatar: 10000,
+    /** The projects each person opened lately, newest first. */
+    recentProjects: new Map<string, string[]>(),
+    /** The drawing each person chose. Without one, 1. */
+    userAvatars: new Map<string, number>(),
   }
 }
 export type State = ReturnType<typeof seed>

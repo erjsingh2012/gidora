@@ -395,6 +395,7 @@
   "bulk.values": "Vælg de nye værdier",
   "bulk.watch": "Følg sager",
   "bulk.what": "Hvad vil du gøre?",
+  "category.nameWrong": "Angiv et navn på 1 til 255 tegn.",
   "chart.hideTable": "Skjul tabel",
   "chart.showTable": "Vis som tabel",
   "columns.about": "Tavlen viser disse kolonner. En status, der senere føjes til workflowet, har ingen kolonne, før du vælger en.",

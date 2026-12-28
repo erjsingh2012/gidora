@@ -395,6 +395,7 @@
   "bulk.values": "Yeni değerleri seçin",
   "bulk.watch": "Kayıtları takip et",
   "bulk.what": "Ne yapmak istersiniz?",
+  "category.nameWrong": "1 ile 255 karakter arasında bir ad girin.",
   "chart.hideTable": "Tabloyu gizle",
   "chart.showTable": "Tablo olarak göster",
   "columns.about": "Panoda bu sütunlar gösterilir. İş akışına sonradan eklenen bir durum, siz bir sütun seçene kadar hiçbir sütunda yer almaz.",

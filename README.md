@@ -143,6 +143,20 @@ once, and how to allow alerts on devices.
 [Webhooks](docs/webhooks.md) send changes to a chat, a build server or a script.
 `GIDORA_WEBHOOK_NETWORKS` says which networks they may reach besides public addresses.
 
+## Pictures and categories
+
+Each project shows a picture beside its name: the first letter of the name until
+someone picks one of the drawings or uploads a picture in **Edit project**. Issue types
+and priorities can have an uploaded picture too, chosen in their edit dialogs.
+Uploads are PNG, JPEG or GIF files of at most 2 MB. The server cuts a square from
+the top left, scales it to 128 by 128 pixels at most and keeps it as a new PNG. It
+keeps nothing else from the file. People choose their own picture from the drawings
+on the page Your account.
+
+Server administrators make categories on the page Project categories, linked from
+Projects. Whoever manages a project can put it in one with **Edit project**. The list
+of projects is then grouped by category.
+
 ## Files on issues
 
 By default files are stored in the database, so a backup of it is complete. Each can

@@ -282,7 +282,7 @@ func (s *Service) archivedIssues(w http.ResponseWriter, r *http.Request, u auth.
 		u.AccountID, p.ID, q.Get("query")).Scan(&out.Total); err != nil {
 		return err
 	}
-	rows, err := s.DB.Query(ctx, `SELECT i.id, p.key || '-' || i.number, i.summary, t.id, t.name, t.description, t.icon, t.level, i.archived_at, i.archived_by, `+Follows("i")+`
+	rows, err := s.DB.Query(ctx, `SELECT i.id, p.key || '-' || i.number, i.summary, t.id, t.name, t.description, t.avatar_id, t.level, i.archived_at, i.archived_by, `+Follows("i")+`
 		FROM issues i JOIN projects p ON p.id = i.project_id JOIN issue_types t ON t.id = i.type_id
 		WHERE `+access.VisibleIssue("i", "$1")+text+` ORDER BY i.archived_at DESC, i.id DESC LIMIT $4 OFFSET $5`, u.AccountID, p.ID, q.Get("query"), size, start)
 	if err != nil {

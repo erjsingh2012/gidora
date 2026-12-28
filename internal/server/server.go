@@ -18,6 +18,7 @@ import (
 	"github.com/occupysaas/gidora/internal/attachments"
 	"github.com/occupysaas/gidora/internal/auth"
 	"github.com/occupysaas/gidora/internal/automation"
+	"github.com/occupysaas/gidora/internal/avatars"
 	"github.com/occupysaas/gidora/internal/boards"
 	"github.com/occupysaas/gidora/internal/comments"
 	"github.com/occupysaas/gidora/internal/components"
@@ -170,6 +171,7 @@ func New(c Config) (http.Handler, error) {
 	commentList := &comments.Service{DB: c.DB, Auth: accounts}
 	commentList.Routes(mux)
 	(&attachments.Service{DB: c.DB, Auth: accounts, Limit: c.FileLimit, Store: c.S3, KeepDays: c.S3KeepDays}).Routes(mux)
+	(&avatars.Service{DB: c.DB, Auth: accounts}).Routes(mux)
 	boardList := &boards.Service{DB: c.DB, Auth: accounts, Issues: issueList}
 	boardList.Routes(mux)
 	boardList.OperationRoutes(mux)

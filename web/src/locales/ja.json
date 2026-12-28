@@ -395,6 +395,7 @@
   "bulk.values": "新しい値の選択",
   "bulk.watch": "チケットをウォッチ",
   "bulk.what": "実行する操作を選択してください。",
+  "category.nameWrong": "名前は1～255文字で入力してください。",
   "chart.hideTable": "表を非表示",
   "chart.showTable": "表で表示",
   "columns.about": "ボードには次の列が表示されます。後からワークフローに追加したステータスは、列を選択するまでどの列にも入りません。",

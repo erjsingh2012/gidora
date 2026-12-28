@@ -94,7 +94,7 @@ var parameterKinds = func() map[string]string {
 		"gadget":      "gadgetId itemId",
 		"version":     "moveIssuesTo",
 		"comment":     "commentId",
-		"":            "accountId buildNumber clientId contextId deliveryId deploymentSequenceNumber entityId entityType environmentId fieldId groupId idOrKey idOrName issueLinkTypeId issueSecuritySchemeId issueType issueTypeId issueTypeSchemeId issueTypeScreenSchemeId levelId memberId notificationId notificationSchemeId optionId permissionId pipelineId pos propertyKey providerId repositoryId schemeId screenId screenSchemeId statusId tabId taskId token tokenId workflowId workflowSchemeId",
+		"":            "accountId buildNumber clientId contextId deliveryId deploymentSequenceNumber entityId entityType environmentId fieldId groupId idOrKey idOrName issueLinkTypeId issueSecuritySchemeId issueType issueTypeId issueTypeSchemeId issueTypeScreenSchemeId levelId memberId notificationId notificationSchemeId optionId owningObjectId permissionId pipelineId pos projectTypeKey propertyKey providerId repositoryId schemeId screenId screenSchemeId statusId tabId taskId token tokenId type workflowId workflowSchemeId",
 	} {
 		for _, name := range strings.Fields(names) {
 			kinds[name] = kind
@@ -109,6 +109,7 @@ var after = map[string]string{
 	"rule": "rule", "content": "attachment", "thumbnail": "attachment", "attachment": "attachment", "issueLink": "link", "remotelink": "remoteLink",
 	"queue": "", "webhook": "", "field": "", "fields": "", "role": "", "option": "", "priority": "", "resolution": "", "securitylevel": "", "issuetype": "",
 	"workflow": "", "workflowscheme": "", "notificationscheme": "", "fieldschemes": "", "issuesecurityschemes": "", "customFieldOption": "", "devices": "", "notifications": "", "level": "",
+	"avatar": "", "projectCategory": "",
 }
 
 var parameter = regexp.MustCompile(`\{\w+\}`)
@@ -278,7 +279,8 @@ func TestEveryOperationNeedsSignIn(t *testing.T) {
 	// Signing in, links from emails, and what the sign-in page shows. A wrong
 	// password also gets 401, so signIn isn't among them.
 	open := strings.Fields(`getServerInfo getAnnouncement getOidc startOidc finishOidc finishOidcAt finishSignOut getSession signOut resetPassword stopEmails
-		getDynamicWebhooksForApp registerDynamicWebhooks deleteWebhookById getFailedWebhooks refreshWebhooks`)
+		getDynamicWebhooksForApp registerDynamicWebhooks deleteWebhookById getFailedWebhooks refreshWebhooks
+		getAllSystemAvatars getAvatarImageByType getAvatarImageByID getAllProjectTypes getProjectTypeByKey`)
 	for _, op := range operations(t) {
 		ids := things{}
 		for _, kind := range parameterKinds {
@@ -411,7 +413,8 @@ func everythingOf(c *client, ids things) map[string]string {
 	c.site.t.Helper()
 	out := map[string]string{}
 	for _, op := range operations(c.site.t) {
-		if op.Method != "GET" || op.Path == "/rest/gidora/1/news" || strings.Contains(op.Path, "/oidc") {
+		// Reading a project puts it among the reader's recent ones.
+		if op.Method != "GET" || op.Path == "/rest/gidora/1/news" || strings.Contains(op.Path, "/oidc") || op.ID == "getRecent" {
 			continue
 		}
 		for _, query := range op.queries() {

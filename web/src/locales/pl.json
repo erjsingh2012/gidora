@@ -395,6 +395,7 @@
   "bulk.values": "Wybierz nowe wartości",
   "bulk.watch": "Obserwuj zgłoszenia",
   "bulk.what": "Co chcesz zrobić?",
+  "category.nameWrong": "Wpisz nazwę o długości od 1 do 255 znaków.",
   "chart.hideTable": "Ukryj tabelę",
   "chart.showTable": "Pokaż jako tabelę",
   "columns.about": "Tablica pokazuje te kolumny. Status dodany później do przepływu pracy nie ma kolumny, dopóki jej nie wybierzesz.",

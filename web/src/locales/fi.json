@@ -395,6 +395,7 @@
   "bulk.values": "Valitse uudet arvot",
   "bulk.watch": "Seuraa tikettejä",
   "bulk.what": "Mitä haluat tehdä?",
+  "category.nameWrong": "Anna nimi, jossa on 1–255 merkkiä.",
   "chart.hideTable": "Piilota taulukko",
   "chart.showTable": "Näytä taulukkona",
   "columns.about": "Taululla näkyvät nämä sarakkeet. Työnkulkuun myöhemmin lisätyllä tilalla ei ole saraketta, ennen kuin valitset sille sellaisen.",

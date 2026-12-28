@@ -395,6 +395,7 @@
   "bulk.values": "Válassza ki az új értékeket",
   "bulk.watch": "Jegyek figyelése",
   "bulk.what": "Mit szeretne tenni?",
+  "category.nameWrong": "Adjon meg 1–255 karakter hosszú nevet.",
   "chart.hideTable": "Táblázat elrejtése",
   "chart.showTable": "Megjelenítés táblázatként",
   "columns.about": "A tábla ezeket az oszlopokat jeleníti meg. A munkafolyamathoz később hozzáadott állapotnak nincs oszlopa, amíg ki nem választ egyet.",

@@ -395,6 +395,7 @@
   "bulk.values": "Scegliere i nuovi valori",
   "bulk.watch": "Segui ticket",
   "bulk.what": "Quale operazione eseguire?",
+  "category.nameWrong": "Inserire un nome da 1 a 255 caratteri.",
   "chart.hideTable": "Nascondi tabella",
   "chart.showTable": "Mostra come tabella",
   "columns.about": "La board mostra queste colonne. Uno stato aggiunto in seguito al workflow non ha una colonna finché non ne viene scelta una.",

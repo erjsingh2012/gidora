@@ -132,7 +132,7 @@ func List(ctx context.Context, db metadata.Querier, viewer auth.User, rest strin
 	rows, err := db.Query(ctx, `SELECT i.id, i.rank, i.in_backlog, EXISTS (SELECT 1 FROM sprints s WHERE s.project_id = i.project_id), i.sprint_id,
 			coalesce((SELECT s.name FROM sprints s WHERE s.id = i.sprint_id), ''), `+leftOut+`, i.project_id, i.number, p.key, p.name, i.type_id, pr.id, pr.name, pr.description, pr.colour, pr.icon, pr.position, pr.id IS NOT DISTINCT FROM (SELECT default_priority_id FROM priority_schemes WHERE id = 1),
 			st.id, st.name, st.description, st.category::text, i.summary, i.description, i.assignee_account_id, i.reporter_account_id, i.labels, i.due_date, i.created_at, i.updated_at, watcher_ids(i.id, i.project_id), `+access.VoterIDs(false)+`, coalesce(l.id::text,''),coalesce(l.name,''),coalesce(l.description,''),
-			coalesce(re.id, 0), coalesce(re.name, ''), coalesce(re.description, ''), t.name, t.description, t.icon, t.level, i.parent_id, i.original_estimate, i.remaining_estimate, `+worktime.Spent+`,
+			coalesce(re.id, 0), coalesce(re.name, ''), coalesce(re.description, ''), t.name, t.description, t.avatar_id, t.level, i.parent_id, i.original_estimate, i.remaining_estimate, `+worktime.Spent+`,
 			coalesce(p.archived_at, i.archived_at), coalesce(CASE WHEN p.archived_at IS NULL THEN i.archived_by ELSE p.archived_by END, ''), i.archived_at IS NOT NULL, p.archived_at IS NOT NULL
 		FROM issues i JOIN issue_types t ON t.id = i.type_id JOIN priorities pr ON pr.id = i.priority_id JOIN projects p ON p.id = i.project_id JOIN statuses st ON st.id = i.status_id LEFT JOIN security_levels l ON l.id=i.level_id
 			LEFT JOIN issue_resolutions ir ON ir.issue_id = i.id LEFT JOIN resolutions re ON re.id = ir.resolution_id

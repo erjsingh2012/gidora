@@ -45,9 +45,12 @@ export async function focusError(form: string | HTMLElement | null) {
   field?.focus()
 }
 
+/** Items in the order they were loaded, when that isn't the order of the page. */
+export type ItemList = { children: ArrayLike<Element>; lastElementChild: Element | null }
+
 /** For "Show more": goes to the first item that was added, unless the person
  * has moved on. The button may be gone, and the new items are above it. */
-export async function showMore(list: () => Element | null | undefined, load: () => Promise<unknown>) {
+export async function showMore(list: () => Pick<Element, 'children' | 'lastElementChild'> | ItemList | null | undefined, load: () => Promise<unknown>) {
   const button = document.activeElement
   const before = list()?.children.length ?? 0
   await load()

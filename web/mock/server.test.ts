@@ -13,7 +13,7 @@ beforeEach(() => {
   handle = createMockServer()
 })
 async function call(method: string, path: string, body?: unknown) {
-  const response = await handle(new Request(`http://localhost${path}`, { method, ...(/^\/rest\/(devinfo|deployments|builds)\//.test(path) && { headers: { Authorization: 'Bearer mock-development' } }), ...(body !== undefined && { body: body instanceof FormData ? body : JSON.stringify(body) }) }))
+  const response = await handle(new Request(`http://localhost${path}`, { method, ...(/^\/rest\/(devinfo|deployments|builds)\//.test(path) && { headers: { Authorization: 'Bearer mock-development' } }), ...(body !== undefined && { body: body instanceof FormData || body instanceof Uint8Array ? body as BodyInit : JSON.stringify(body) }) }))
   const text = await response.text()
   const isJson = response.headers.get('Content-Type') === 'application/json'
   return { status: response.status, body: text ? (isJson ? JSON.parse(text) : text) : undefined }
@@ -68,7 +68,37 @@ const pipeline = { id: 'shop', displayName: 'Shop', url: 'https://example.org/sh
 const runData = { displayName: 'Release', url: pipeline.url, updateSequenceNumber: 1, state: 'successful', lastUpdated: dates.endDate, issueKeys: ['DEMO-1'] }
 const deploymentPath = '/rest/deployments/0.1/pipelines/shop/environments/test/deployments/1'
 const buildPath = '/rest/builds/0.1/pipelines/shop/builds/1'
+/** The start of a PNG file, which is all that the mock looks at. */
+const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
+const universal = '/rest/api/3/universal_avatar'
+const categories = '/rest/api/3/projectCategory'
 const examples: Record<OperationId, [path: string, body?: unknown]> = {
+  getAllSystemAvatars: ['/rest/api/3/avatar/project/system'],
+  createIssueTypeAvatar: ['/rest/api/3/issuetype/1/avatar2?size=16', png],
+  getRecent: ['/rest/api/3/project/recent'],
+  getAllProjectTypes: ['/rest/api/3/project/type'],
+  getAllAccessibleProjectTypes: ['/rest/api/3/project/type/accessible'],
+  getProjectTypeByKey: ['/rest/api/3/project/type/software'],
+  getAccessibleProjectTypeByKey: ['/rest/api/3/project/type/software/accessible'],
+  updateProjectAvatar: ['/rest/api/3/project/DEMO/avatar', { id: '2' }],
+  deleteProjectAvatar: ['/rest/api/3/project/DEMO/avatar/10000'],
+  createProjectAvatar: ['/rest/api/3/project/DEMO/avatar2', png],
+  getAllProjectAvatars: ['/rest/api/3/project/DEMO/avatars'],
+  getAllProjectCategories: [categories],
+  createProjectCategory: [categories, { name: 'Customers', description: 'Work for customers' }],
+  removeProjectCategory: [categories + '/10000'],
+  getProjectCategoryById: [categories + '/10000'],
+  updateProjectCategory: [categories + '/10000', { name: 'Clients' }],
+  validateProjectKey: ['/rest/api/3/projectvalidate/key?key=DEMO'],
+  getValidProjectKey: ['/rest/api/3/projectvalidate/validProjectKey?key=DEMO'],
+  getValidProjectName: ['/rest/api/3/projectvalidate/validProjectName?name=Demo'],
+  getAvatars: [universal + '/type/priority/owner/1'],
+  storeAvatar: [universal + '/type/priority/owner/1?size=16', png],
+  deleteAvatar: [universal + '/type/priority/owner/1/avatar/10000'],
+  getAvatarImageByType: [universal + '/view/type/project?size=small'],
+  getAvatarImageByID: [universal + '/view/type/project/avatar/2'],
+  getAvatarImageByOwner: [universal + '/view/type/user/owner/user-ada?size=large'],
+  setOwnAvatar: ['/rest/gidora/1/avatar', { id: '3' }],
   getCommentsByIds: ['/rest/api/3/comment/list', { ids: [1] }],
   getBulkChangelogs: ['/rest/api/3/changelog/bulkfetch', { issueIdsOrKeys: ['DEMO-1'] }],
   getChangeLogsByIds: [issue + '/changelog/list', { changelogIds: [1] }],
@@ -855,6 +885,9 @@ describe('the contract', () => {
     if (withProperty.has(id)) await call('PUT', examples[id][0], { example: true })
     if (id === 'resetPassword' || id === 'emailPasswordLink') Object.assign(examples[id][1]!, (await call('POST', ...examples.passwordLink)).body)
     if (id === 'emailInvitation') await withoutPasswords()
+    if (path.startsWith(categories + '/')) await call('POST', ...examples.createProjectCategory)
+    if (id === 'deleteProjectAvatar') await call('POST', ...examples.createProjectAvatar)
+    if (id === 'deleteAvatar') await call('POST', ...examples.storeAvatar)
     const reply = await call(method, ...examples[id])
     // The browser mock only has a session, never a delegated access token.
     if (path.startsWith('/rest/api/3/webhook')) return expect(reply.status).toBe(403)
@@ -862,6 +895,7 @@ describe('the contract', () => {
     if (status === 204 || status === 302) return expect(reply.body).toBeUndefined()
     if (id === 'getAttachmentThumbnail') return expect(reply.body).toBeTruthy()
     if (id === 'getAttachmentContent') return expect(reply.body).toContain('fine until')
+    if (id.startsWith('getAvatarImageBy')) return expect(reply.body).toContain('<svg')
 
     const { content } = (contract as { paths: Record<string, Record<string, { responses: Record<string, { content?: object }> }>> })
       .paths[path]![method.toLowerCase()]!.responses[String(status)]!

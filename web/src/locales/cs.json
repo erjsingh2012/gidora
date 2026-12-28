@@ -395,6 +395,7 @@
   "bulk.values": "Vyberte nové hodnoty",
   "bulk.watch": "Sledovat tikety",
   "bulk.what": "Co chcete udělat?",
+  "category.nameWrong": "Zadejte název o délce 1 až 255 znaků.",
   "chart.hideTable": "Skrýt tabulku",
   "chart.showTable": "Zobrazit jako tabulku",
   "columns.about": "Tabule zobrazuje tyto sloupce. Stav přidaný do workflow později nemá žádný sloupec, dokud mu ho nevyberete.",

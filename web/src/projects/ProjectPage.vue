@@ -9,11 +9,14 @@ import { archiveProject } from '../archive/archive'
 import { catchFocus, focusError } from '../app/focus'
 import { pageTitle } from '../app/title'
 import { useChoices } from '../issues/choices'
+import { avatarOf } from './avatars'
+import { useCategories } from './categories'
 import { useMembers } from './members'
 import { usePermissions } from './permissions'
 import ProjectFiles from './ProjectFiles.vue'
 import ProjectGroups from './ProjectGroups.vue'
 import ProjectMembers from './ProjectMembers.vue'
+import ProjectPicture from './ProjectPicture.vue'
 import ProjectTypes from './ProjectTypes.vue'
 import ProjectNotificationScheme from '../notifications/ProjectNotificationScheme.vue'
 import ProjectPriorities from './ProjectPriorities.vue'
@@ -27,6 +30,7 @@ import FormField from '../ui/FormField.vue'
 import LoadingSpinner from '../ui/LoadingSpinner.vue'
 import PageHeader from '../ui/PageHeader.vue'
 import SearchInput from '../ui/SearchInput.vue'
+import SelectInput from '../ui/SelectInput.vue'
 import TextArea from '../ui/TextArea.vue'
 import TextInput from '../ui/TextInput.vue'
 import { isKey, isName } from './rules'
@@ -89,12 +93,30 @@ watch(status, async () => {
   if (hadFocus) document.querySelector<HTMLElement>('main h1')?.focus({ preventScroll: true })
 })
 
-const now = () => ({ name: project.value.name ?? '', key: project.value.key ?? '', description: project.value.description ?? '', lead: project.value.lead?.accountId ?? '' })
+const now = () => ({
+  name: project.value.name ?? '', key: project.value.key ?? '', description: project.value.description ?? '', lead: project.value.lead?.accountId ?? '',
+  avatar: avatarOf(project.value.avatarUrls), category: project.value.projectCategory?.id ?? '',
+})
+const { categories, failed: categoriesFailed, loadCategories } = useCategories()
+const categoryChoices = computed(() => {
+  const known = categories.value ?? []
+  const shown = project.value.projectCategory
+  // The project's category stays a choice while the list is missing or behind.
+  const all = shown?.id && !known.some((c) => c.id === shown.id) ? [...known, shown] : known
+  return [{ value: '', label: t('category.none') }, ...all.map((c) => ({ value: c.id ?? '', label: c.name ?? '' }))]
+})
+/** The upload the project shows, which stays a choice. */
+const upload = computed(() => {
+  const id = avatarOf(project.value.avatarUrls)
+  return id > 13 ? { id, url: project.value.avatarUrls?.['48x48'] } : undefined
+})
 const editing = ref(false)
 const draft = ref(now())
 let before = draft.value
-const dirty = computed(() => JSON.stringify(draft.value) !== JSON.stringify(before))
-const errors = ref<{ name?: string; key?: string }>({})
+/** A picture is on its way. Saving waits, or it would be left out. */
+const uploading = ref(false)
+const dirty = computed(() => uploading.value || JSON.stringify(draft.value) !== JSON.stringify(before))
+const errors = ref<{ name?: string; key?: string; category?: string }>({})
 const error = ref('')
 let busy = false
 function edit() {
@@ -104,6 +126,7 @@ function edit() {
   errors.value = {}
   error.value = ''
   editing.value = true
+  void loadCategories()
 }
 async function save() {
   if (busy) return
@@ -111,10 +134,13 @@ async function save() {
   const name = draft.value.name.trim(), key = draft.value.key.trim().toUpperCase()
   errors.value = { ...(name !== before.name && !isName(name) && { name: t('project.nameWrong') }), ...(key !== before.key && !isKey(key) && { key: t('project.keyWrong') }) }
   if (errors.value.name || errors.value.key) return focusError('#project-details')
-  const { description, lead } = draft.value
+  const { description, lead, avatar, category } = draft.value
   const body: Schemas['UpdateProjectDetails'] = {
     ...(name !== before.name && { name }), ...(key !== before.key && { key }),
     ...(description !== before.description && { description }), ...(lead !== before.lead && { leadAccountId: lead }),
+    ...(avatar !== before.avatar && { avatarId: avatar }),
+    // null takes the category away; the contract's type has no null.
+    ...(category !== before.category && { categoryId: (category ? Number(category) : null) as number }),
   }
   if (!Object.keys(body).length) {
     editing.value = false
@@ -130,7 +156,9 @@ async function save() {
       await followKey()
       return
     }
-    if ((refusal as { errors?: Record<string, string> } | undefined)?.errors?.projectKey) errors.value.key = t('project.keyTaken')
+    const refused = (refusal as { errors?: Record<string, string> } | undefined)?.errors
+    if (refused?.projectKey) errors.value.key = t('project.keyTaken')
+    else if (refused?.categoryId) errors.value.category = t('category.gone')
     else error.value = t('issue.saveFailed')
   } catch {
     error.value = t('issue.saveFailed')
@@ -180,6 +208,7 @@ async function archived() {
     <dl class="grid min-w-0 gap-3 wrap-anywhere">
       <div><dt class="font-bold">{{ t('project.key') }}</dt><dd><bdi>{{ project.key }}</bdi></dd></div>
       <div><dt class="font-bold">{{ t('project.lead') }}</dt><dd><bdi>{{ project.lead?.displayName }}</bdi></dd></div>
+      <div><dt class="font-bold">{{ t('category.label') }}</dt><dd v-if="project.projectCategory" dir="auto">{{ project.projectCategory.name }}</dd><dd v-else class="text-muted">{{ t('category.none') }}</dd></div>
       <div>
         <dt class="font-bold">{{ t('issue.description') }}</dt>
         <dd v-if="project.description" dir="auto" class="whitespace-pre-line">{{ project.description }}</dd>
@@ -206,11 +235,13 @@ async function archived() {
         <FormField :label="t('project.key') + ' *'" :hint="t('project.keyChangeHint')" :error="errors.key"><TextInput v-model="draft.key" dir="ltr" autocomplete="off" autocapitalize="characters" /></FormField>
         <FormField v-if="members" :label="t('project.lead')" :hint="t('project.leadHint')"><SearchInput v-model="draft.lead" people :options="leads" /></FormField>
         <FormField :label="t('issue.description')"><TextArea v-model="draft.description" /></FormField>
+        <FormField :label="t('category.label')" :hint="categoriesFailed ? t('issue.loadChoicesFailed') : undefined" :error="errors.category"><SelectInput v-model="draft.category" :options="categoryChoices" /></FormField>
+        <ProjectPicture v-model="draft.avatar" v-model:uploading="uploading" :name="draft.name" :upload="upload" :project="project.id" />
         <p role="alert" class="font-bold text-accent">{{ error }}</p>
       </form>
       <template #footer="{ close }">
         <AppButton @click="close">{{ t('action.cancel') }}</AppButton>
-        <AppButton type="submit" form="project-details" variant="primary">{{ t('action.save') }}</AppButton>
+        <AppButton type="submit" form="project-details" variant="primary" :disabled="uploading">{{ t('action.save') }}</AppButton>
       </template>
     </AppDialog>
     <ArchiveDialog v-model:open="archiving" :title="t(away ? 'archive.startProject' : 'archive.restoreProject')" :away="away" :run="() => archiveProject(project.id ?? '', away)" @done="archived">
