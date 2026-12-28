@@ -221,6 +221,12 @@ test('Thai sentences end without a mark', () => {
   assert.match(check('บันทึกแล้ว.').stderr, /punctuation/)
 })
 
+test('Greek questions end with a semicolon', () => {
+  const check = (text) => locales({ 'locales/en.json': '{"a":"Delete it?"}', 'locales/el.json': JSON.stringify({ a: text }) })
+  assert.equal(check('Να διαγραφεί;').status, 0)
+  for (const text of ['Να διαγραφεί?', 'Να διαγραφεί']) assert.notEqual(check(text).status, 0)
+})
+
 test('notes must cover ambiguous words and refer to real keys', () => {
   const r = locales({ 'locales/en.json': '{"a":"Open"}', 'locales/notes.json': '{"b":"Opens a file"}' })
   assert.equal(r.status, 1)
