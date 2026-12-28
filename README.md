@@ -8,12 +8,13 @@ Gidora is not affiliated with, endorsed by, or derived from Atlassian.
 
 ## Status
 
-Gidora is an early preview, made for
-[feedback on the interface](https://github.com/occupysaas/gidora/issues/new?template=interface-feedback.yml).
-It has projects, issues, boards, sprints, workflows, custom fields, permissions,
-notifications and search. The
-[known gaps](docs/known-gaps.md) say what is missing, and the
-[roadmap](docs/paths/README.md) who can build it.
+Gidora has projects, issues, boards, sprints, workflows, custom fields, permissions,
+automation, reports, notifications and search, and can import from Jira Cloud. The
+[releases](https://github.com/occupysaas/gidora/releases) have the newest version, and the
+[changelog](CHANGELOG.md) says what is new. The [known gaps](docs/known-gaps.md) say
+what is missing, and the [roadmap](docs/paths/README.md) what you can build.
+[Feedback on the interface](https://github.com/occupysaas/gidora/issues/new?template=interface-feedback.yml)
+is very welcome.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/board-dark.png">
@@ -88,7 +89,7 @@ Check installed extensions with `\dx` in psql. If the source database uses
 Then get the new version: `compose.yaml` from its release, with the version in
 `.env`, or `git pull` in a copy of the repository. Start it with the command that
 you started with, such as `docker compose up -d`. Accounts, sessions and API tokens
-keep working. CI checks this against the last release.
+keep working. CI checks this from 0.1.0 and from each preview since.
 
 ## Run it from source
 

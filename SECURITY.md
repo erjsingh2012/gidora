@@ -27,7 +27,7 @@ is published before describing the problem in public. We'll say when that is.
 | Pre-releases, and anything else | No |
 
 A published version is never replaced. The fix is a new release.
-Until 1.0.0, fixes land on `main` and in the next preview. Older previews are not patched.
+Pre-releases are not patched. Fixes for them come with the next release.
 
 ## How soon
 

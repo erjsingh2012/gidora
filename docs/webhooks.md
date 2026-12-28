@@ -51,6 +51,7 @@ everything that still waits. `"active": false` turns it off. There can be 50.
 |---|---|
 | Issues | `jira:issue_created`, `jira:issue_updated`, `jira:issue_deleted` |
 | Comments | `comment_created`, `comment_updated`, `comment_deleted` |
+| Work log | `worklog_created`, `worklog_updated`, `worklog_deleted` |
 | Files | `attachment_created`, `attachment_deleted` |
 | Sprints | `sprint_created`, `sprint_updated`, `sprint_started`, `sprint_closed`, `sprint_deleted` |
 | Projects | `project_created`, `project_updated`, `project_soft_deleted` (to the trash), `project_restored_deleted`, `project_archived`, `project_restored_archived`, `project_deleted` (for good) |
@@ -74,7 +75,7 @@ looks as it last did. Links in it start with `GIDORA_URL`, so set that.
 
 ### JQL
 
-`jql` limits events about issues, comments and files. Those about sprints and projects always
+`jql` limits events about issues, comments, work logs and files. Those about sprints and projects always
 arrive. The issue has to match after the change: with `status = "To Do"` you never hear that
 an issue left To Do. Name the project or type instead, and look at the changelog.
 
@@ -112,7 +113,7 @@ are queued and `lost` how many were given up.
 | `on` | It works. |
 | `failing` | Nothing arrived since `failingSince`. Gidora keeps trying. |
 | `off` | An administrator turned it off. |
-| `unreachable` | Gidora turned it off after three days without a success. |
+| `unreachable` | Gidora turned it off after three days and at least eight tries without a success. |
 | `invalidQuery` | Gidora turned it off because the JQL no longer works. `queryProblem` says why. |
 | `ownerLost` | The owner is no longer an active administrator. Send `{"takeOver": true}` to become the owner. |
 
