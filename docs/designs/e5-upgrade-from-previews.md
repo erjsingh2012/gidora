@@ -14,3 +14,7 @@ only upgraded from 0.1.0.
   release joins the list with the next change after it is published. A preview leaves it
   when the text no longer names it; after 1.0.0 the full releases stay, and previews
   of a version go once that version is out.
+- **What may differ.** Newer previews already had what 0.1.0 lacked, so the old exception
+  for epics and sub-tasks hid them only after the upgrade. Now only what wasn't there before
+  is left out: those issue types, and fields that joined an issue's screen. A lost, changed
+  or reordered one still fails.
