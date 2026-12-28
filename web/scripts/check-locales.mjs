@@ -128,7 +128,10 @@ for (const { code: language, required, name: own, dir } of languages) {
       if (placeholders(part) !== placeholders(first)) fail('has different placeholders from English')
       if (language === 'en') continue
       // Thai ends sentences with a space, not with a mark.
-      if (language === 'th' ? /[.。]$/u.test(part) : sentence(part) !== sentence(first)) fail('has different final punctuation from English')
+      // Greek asks with a semicolon.
+      const ending = language === 'el' ? part.replace(/;(?=[»”]*$)/u, '?') : part
+      if (language === 'th' ? /[.。]$/u.test(part) : sentence(ending) !== sentence(first)) fail('has different final punctuation from English')
+      if (language === 'el' && part.includes('?')) fail('must use ; for questions')
       if (['de', 'fr', 'he'].includes(language) && /["']/.test(part.replaceAll("{'@'}", ''))) fail('has a straight quote or apostrophe')
       if (language === 'fr') {
         if (/[‘`´ʼ]/u.test(part)) fail('must use ’ for apostrophes')

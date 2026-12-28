@@ -58,3 +58,5 @@
 Use the polite plural (εσείς, σας, in lower case), because serious Greek business software addresses people this way and the singular sounds casual; instructions take the plural imperative (Επιλέξτε, Δοκιμάστε). Greek has no infinitive, so buttons and menu actions are action nouns without an article, with the object in the genitive (Αποθήκευση, Διαγραφή πίνακα, Δημιουργία ζητήματος). Capitalize only the first word and names, keep accents in normal text, and prefer wording without gender (Ανάθεση σε, επικεφαλής, μέλος, άτομο), with the generic masculine only where no natural neutral form exists (διαχειριστής).
 
 Quotation marks: «…»
+
+Questions end with the Greek question mark, typed as a semicolon: Να διαγραφεί η κατηγορία;
