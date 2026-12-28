@@ -3,10 +3,9 @@
 This page splits the work into items that several people can build at once. Each
 item has a one-page brief here and an issue labeled `path`.
 
-**Status:** [0.1.0](https://github.com/occupysaas/gidora/releases/tag/v0.1.0) is
-out, as an early preview for feedback on the interface. The items under
-[After 0.1.0](#after-010) are done and come with 0.2.0. Those under [Next](#next)
-are open.
+**Status:** [1.0.0-rc.1](https://github.com/occupysaas/gidora/releases/tag/v1.0.0-rc.1) is out to try. What is left
+before 1.0.0 is under [Release](#release), and what comes later under
+[After 1.0.0](#after-100). All other items on this page are done.
 
 ## Next
 
@@ -170,6 +169,37 @@ order.
 | [K3 Review content that comes from outside](k3-review-outside-content.md) | Large | nothing |  | [#305](https://github.com/occupysaas/gidora/issues/305) |
 | [K4 Safer settings, builds and releases](k4-secure-releases.md) | Medium | nothing |  | [#306](https://github.com/occupysaas/gidora/issues/306) |
 | [K5 Security policy for 1.0.0](k5-security-policy.md) | Small | K1, K2, K3, K4 | maintainer-only | [#307](https://github.com/occupysaas/gidora/issues/307) |
+
+#### Release
+
+| Item | Size | Needs | Notes | Issue |
+|---|---|---|---|---|
+| [E5 Check upgrades from every preview](e5-upgrade-from-previews.md) | Small | nothing |  | [#335](https://github.com/occupysaas/gidora/issues/335) |
+| [K6 Decide the open code scanning alerts](k6-code-scanning.md) | Small | nothing | maintainer-only | [#336](https://github.com/occupysaas/gidora/issues/336) |
+| [I12 Translate the messages for pictures and categories](i12-translate-new-messages.md) | Medium | nothing |  | [#337](https://github.com/occupysaas/gidora/issues/337) |
+| [E6 Bring the documents up to date for 1.0.0](e6-docs-for-1-0.md) | Small | nothing |  | [#338](https://github.com/occupysaas/gidora/issues/338) |
+| [E7 Reword the page of the repository](e7-repository-page.md) | Small | nothing | maintainer-only | [#339](https://github.com/occupysaas/gidora/issues/339) |
+| [E4 Release 1.0.0-rc.2, then 1.0.0](e4-release-1-0.md) | Medium | E5, E6, E7, I12, K6 | maintainer-only | [#340](https://github.com/occupysaas/gidora/issues/340) |
+| [I13 Try Gidora with a screen reader](i13-screen-reader.md) | Medium | nothing |  | [#341](https://github.com/occupysaas/gidora/issues/341) |
+| [E8 Try the macOS and Windows programs, and a restore](e8-try-programs-and-backup.md) | Small | nothing |  | [#342](https://github.com/occupysaas/gidora/issues/342) |
+
+### After 1.0.0
+
+These can start now, but 1.0.0 doesn't wait for them. The same rules apply.
+
+| Item | Size | Needs | Notes | Issue |
+|---|---|---|---|---|
+| [L9 Let people reset a forgotten password](l9-forgotten-password.md) | Medium | nothing |  | [#343](https://github.com/occupysaas/gidora/issues/343) |
+| [B8 Show other people's changes on boards and issues](b8-live-boards.md) | Large | nothing |  | [#344](https://github.com/occupysaas/gidora/issues/344) |
+| [H6 Programs with an account of their own](h6-program-accounts.md) | Large | nothing |  | [#345](https://github.com/occupysaas/gidora/issues/345) |
+| [H7 Cards of programs on issues](h7-program-cards.md) | Medium | H6 |  | [#346](https://github.com/occupysaas/gidora/issues/346) |
+| [H8 An example program and a guide](h8-example-program.md) | Small | nothing |  | [#347](https://github.com/occupysaas/gidora/issues/347) |
+| [A27 People's pictures in the app, and unused uploads](a27-peoples-pictures.md) | Medium | nothing |  | [#348](https://github.com/occupysaas/gidora/issues/348) |
+| [A28 More commands of jira-cli](a28-more-jira-cli.md) | Medium | nothing |  | [#349](https://github.com/occupysaas/gidora/issues/349) |
+| [J8 Try a larger import from Jira](j8-larger-import.md) | Medium | nothing | maintainer-only | [#350](https://github.com/occupysaas/gidora/issues/350) |
+| [L10 Try SCIM with a real provider](l10-scim-provider.md) | Medium | nothing |  | [#351](https://github.com/occupysaas/gidora/issues/351) |
+| [W9 Tables in the text editor](w9-tables.md) | Large | nothing |  | [#352](https://github.com/occupysaas/gidora/issues/352) |
+| [A29 Move issues to another project in bulk](a29-move-issues.md) | Large | nothing |  | [#353](https://github.com/occupysaas/gidora/issues/353) |
 
 ## After 0.1.0
 
