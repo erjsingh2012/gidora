@@ -47,7 +47,8 @@ The [README](../README.md#backups) says how to back up. Try restoring a copy now
 
 ## Updates
 
-Only the newest release gets fixes. Watch the repository's releases on GitHub to hear of
+The newest release gets fixes, and the one before it for 90 days more, as
+[SECURITY.md](../SECURITY.md#supported-versions) says. Watch the repository's releases on GitHub to hear of
 them, and make a backup before each update.
 
 ## Check a release
@@ -57,9 +58,9 @@ fails if a file or image was made or changed anywhere else. It needs
 [GitHub's command line tool](https://cli.github.com):
 
 ```sh
-gh attestation verify gidora_0.2.0_linux_amd64.tar.gz --repo occupysaas/gidora
-gh attestation verify oci://ghcr.io/occupysaas/gidora:0.2.0 --repo occupysaas/gidora
+gh attestation verify gidora_1.0.0_linux_amd64.tar.gz --repo occupysaas/gidora
+gh attestation verify oci://ghcr.io/occupysaas/gidora:1.0.0 --repo occupysaas/gidora
 ```
 
 To be sure that an image stays the same, name it by the digest in the release's text:
-`ghcr.io/occupysaas/gidora:0.2.0@sha256:…`.
+`ghcr.io/occupysaas/gidora:1.0.0@sha256:…`.

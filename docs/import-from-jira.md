@@ -14,7 +14,7 @@ Gidora server that nobody uses yet.
   sees, and Jira doesn't say what it hides.
 - [Create an API token](https://id.atlassian.com/manage-profile/security/api-tokens) for that account.
   Choose a short expiry. Gidora never saves it.
-- The key of a project must be free in Gidora, with 2 to 10 capital letters or digits and no underscore.
+- The key of a project must be free in Gidora, with 2 to 10 capital letters or digits, starting with a letter, and no underscore.
 - Create accounts in Gidora for the people who will work there, with the same email addresses as in Jira.
 - Check that [files](../README.md#files-on-issues) have enough room. Files above the server's limit stay in Jira.
 - Look at the permission scheme that new projects get. It decides who sees an imported project.
@@ -45,7 +45,7 @@ gidora import-jira -site https://example.atlassian.net -email you@example.com -p
 
 The first command writes everyone it found to `people.csv`. Fill in the missing addresses before the
 second. `-admin` is your address in Gidora. Repeat a command that was interrupted, and it continues.
-If you store files outside the database, set the same variables as for the server.
+Files first go into the database. If you store them in a bucket, the server moves them there while it runs.
 
 ## What to expect
 

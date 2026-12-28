@@ -1,11 +1,11 @@
 # Known gaps
 
-What the previews don't do yet. The [roadmap](paths/README.md#next) shows what is planned and
+What Gidora doesn't do yet. The [roadmap](paths/README.md#after-100) shows what is planned and
 what you can work on. Missing from this list? That is worth
 [reporting](https://github.com/occupysaas/gidora/issues/new?template=interface-feedback.yml).
 Report a security problem as [SECURITY.md](../SECURITY.md) describes.
 
-English, German, French, Brazilian Portuguese and Hebrew are always complete. The other languages can fall behind when the interface changes, and then show English for new messages. [More languages](paths/README.md#before-100) are planned.
+English, German, French, Brazilian Portuguese and Hebrew are always complete. The other languages can fall behind when the interface changes, and then show English for new messages.
 
 ## In the web app
 
@@ -43,8 +43,8 @@ English, German, French, Brazilian Portuguese and Hebrew are always complete. Th
   are cut from the top left of an upload: the web app can't move or resize the square,
   only the API can (`x`, `y` and `size`). People choose from the drawings only and can't
   upload a picture of their own; only programs that use the API show it, not the web
-  app. An uploaded picture that is no longer used stays until it is deleted with the API,
-  and nothing limits how many a project has. Gidora has one project type, `software`.
+  app. An uploaded picture that is no longer used stays until it is deleted with the API or
+  its owner is deleted for good, and nothing limits how many each can have. Gidora has one project type, `software`.
 - [Attachments](designs/w4-attachments.md) have previews only of PNG, JPEG and GIF
   pictures up to about 50 megapixels. Server administrators can
   [limit the files of each project](designs/w8-file-storage.md). Nothing limits the
@@ -59,7 +59,7 @@ English, German, French, Brazilian Portuguese and Hebrew are always complete. Th
   [email](email.md), in general and for single projects. [Emails](designs/n7-quiet-notifications.md)
   can come once a day and pause in quiet hours, which are the same on each chosen day. If Gidora
   doesn't run for a day, it drops the emails that were due. The time zone someone chooses only
-  counts for emails and alerts.
+  counts for emails and alerts, and is suggested for new rules on a schedule.
 - [Alerts on devices](designs/n9-live-notifications.md) don't work on phones that allow
   them only for installed apps, or if the server reaches the internet through a proxy. One
   that is already on a screen stays there when the notification is read elsewhere. An open
@@ -158,7 +158,7 @@ English, German, French, Brazilian Portuguese and Hebrew are always complete. Th
 - Dates in searches count in UTC, also for [fields with a date and a time](designs/f7-date-time-fields.md).
   Those show the time zone of the browser. In the hour that repeats when clocks go back,
   a new value gets the first of the two times. The API can set the second.
-- [Archived issues](designs/a17-archive.md) are brought back one at a time. The API can bring back up to 1,000 at once.
+- [Archived issues](designs/a17-archive.md) are brought back one at a time, each with its sub-tasks. The API can bring back up to 1,000 at once.
   Each project has its own list of them; no search covers the archives of several projects.
   An archived issue must be brought back before it can be deleted.
 
@@ -188,11 +188,11 @@ in English.
   Use the API to name schemes and share them with another project. The older
   field configuration operations are unavailable.
 
-- [Issue types](designs/a5-issue-types.md) keep the level they were added with, and their icons
-  are a fixed set of drawings. They have no properties yet. Refused changes to schemes say how many issues
+- [Issue types](designs/a5-issue-types.md) keep the level they were added with. Only the API
+  can read and change their properties. Refused changes to schemes say how many issues
   are in the way. You can change their type from search.
 
-- [Priorities](designs/a10-priorities.md) have six fixed drawings, no uploaded icons and English names only; names per language are left for later. Every scheme follows the one global priority order, so a project can't order its priorities differently, and priorities have no properties yet. Computed priorities are not available.
+- [Priorities](designs/a10-priorities.md) have one name for all languages. The web app translates only the names of the first five. Every scheme follows the one global priority order, so a project can't order its priorities differently, and priorities have no properties yet. Computed priorities are not available.
 - [Issue and workflow operations](designs/a24-issue-operations.md) omit legacy user conversion,
   the invalid JQL log and both issue limit reports. The picker has no recent views.
   ZIP listings exclude ZIP64 and directories over 1 MiB or 1000 entries.
@@ -220,7 +220,7 @@ in English.
 - [Site webhooks](webhooks.md) use an administrator’s access. [Program webhooks](oauth.md#program-webhooks)
   use the access of the person who allowed them. They support a subset of JQL, omit version
   events and skip deletions of restricted issues and comments. Failed bodies show current data.
-  Neither kind reports bulk changes.
+  Neither kind reports bulk changes, also not those of `archiveIssuesAsync`.
 - [OAuth programs](oauth.md) use authorization codes with S256. Registration is manual. There is no app marketplace, dynamic registration or identity service for programs.
 - [Automation rules](automation.md) can run once a day on chosen weekdays for up to 100 issues.
   They can tell people and send signed web requests. They can't set request headers,
@@ -257,5 +257,5 @@ in English.
 
 - The programs for macOS and Windows aren't signed, so these systems warn about
   them. They are built automatically, but nobody has tried them yet.
-- [Upgrading](../README.md#upgrade) from 0.1.0 is checked with made-up data. There
+- [Upgrading](../README.md#upgrade) from 0.1.0 and from each preview since is checked with made-up data. There
   is no way back to an older version except a copy of the database.
