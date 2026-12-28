@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.0.0-rc.2
+
+The second release candidate of 1.0.0, to try out. See the [known gaps](docs/known-gaps.md)
+and the [security policy](SECURITY.md). [Upgrading](README.md#upgrade) from
+1.0.0-rc.1, 0.2.0-rc.1 or 0.1.0 keeps everything. Make a copy of the database first,
+because there is no way back.
+
+- [Pictures](README.md#pictures-and-categories): projects, issue types and priorities can show an uploaded picture or one of the drawings. A project without one shows the first letter of its name. People choose a drawing on Your account, which programs that use the API show beside their name.
+- [Categories](README.md#pictures-and-categories) group the list of projects. Server administrators make them, and whoever manages a project can put it in one.
+- [25 more operations of the API](docs/designs/a16-project-details.md) cover pictures, project categories, project types, recently opened projects, and checks for project keys and names.
+- The new texts are in all 31 languages. AI translated and reviewed them. Questions in Greek now end with the Greek question mark.
+- Upgrades from 0.1.0, 0.2.0-rc.1 and 1.0.0-rc.1 are each checked automatically.
+- [Known gaps](docs/known-gaps.md) and the guides were compared with the program and corrected.
+
 ## 1.0.0-rc.1
 
 A release candidate of 1.0.0, to try out. See the [known gaps](docs/known-gaps.md)
